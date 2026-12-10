@@ -269,6 +269,8 @@ nav ul{gap:18px}
 .mbtn[aria-pressed=true] i{animation:spin 6s linear infinite}
 html.calm .mbtn{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
 @media(max-width:1000px){.mbtn span{display:none}.mbtn{padding:0 11px}}
+#theme.mbtn{width:auto;height:40px;font-size:.82rem}
+#theme.mbtn i{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -293,7 +295,7 @@ html.calm .mbtn{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
     <li><a href="#certs">Certificates</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <div class="nr"><div class="soc"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=vsloghesh23@gmail.com&su=Hello%20Loghesh" target="_blank" rel="noopener" aria-label="Email me on Gmail" title="Gmail"><svg class="ico" aria-hidden="true"><use href="#i-gmail"/></svg></a><a href="https://www.linkedin.com/in/loghesh" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg></a><a href="https://github.com/Logheshvs" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg></a></div><button id="motion" class="mbtn" aria-pressed="true"><i aria-hidden="true">✦</i><span>Motion on</span></button><button id="theme" aria-label="Toggle light and dark theme">☾</button><a href="#contact" class="btn g">Hire me</a></div>
+  <div class="nr"><div class="soc"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=vsloghesh23@gmail.com&su=Hello%20Loghesh" target="_blank" rel="noopener" aria-label="Email me on Gmail" title="Gmail"><svg class="ico" aria-hidden="true"><use href="#i-gmail"/></svg></a><a href="https://www.linkedin.com/in/loghesh" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg></a><a href="https://github.com/Logheshvs" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg></a></div><button id="motion" class="mbtn" aria-pressed="true"><i aria-hidden="true">✦</i><span>Motion on</span></button><button id="theme" class="mbtn" aria-label="Switch to light mode"><i aria-hidden="true">☀</i><span>Light mode</span></button><a href="#contact" class="btn g">Hire me</a></div>
 </div></nav>
 
 <header class="hero" id="home"><div class="grid-bg"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="wrap">
@@ -558,7 +560,7 @@ $('#y').textContent=new Date().getFullYear();
 
 // theme (remembered)
 const root=document.documentElement,tb=$('#theme');
-const setT=t=>{root.dataset.theme=t;tb.textContent=t==='dark'?'☾':'☀';try{localStorage.theme=t}catch(e){}};
+const setT=t=>{root.dataset.theme=t;const toLight=t==='dark';tb.querySelector('i').textContent=toLight?'☀':'☾';tb.querySelector('span').textContent=toLight?'Light mode':'Dark mode';tb.setAttribute('aria-label','Switch to '+(toLight?'light':'dark')+' mode');tb.title='Switch to '+(toLight?'light':'dark')+' mode';try{localStorage.theme=t}catch(e){}};
 setT((()=>{try{return localStorage.theme}catch(e){}})()||'dark');
 tb.onclick=()=>setT(root.dataset.theme==='dark'?'light':'dark');
 
