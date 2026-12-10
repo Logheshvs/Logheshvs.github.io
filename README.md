@@ -135,7 +135,7 @@ python -m http.server 8000     # then visit http://localhost:8000
 
 | Used for | File | Author | Licence |
 |---|---|---|---|
-| Sugarcane project | *Sugarcane leaf rust* | Zenyrgarden | CC BY-SA 4.0 |
+| Sugarcane project | *Sugarcane Field, Srirangapatna, Karnataka* | Timothy A. Gonsalves | CC BY-SA 4.0 |
 | MSc card | *County Galway, NUI Galway Quadrangle* | Dieglop | CC BY-SA 4.0 |
 | BSc card | *CHRIST (Deemed to be University) Pune Lavasa Campus, Central Block* | Albert p Francis | CC0 |
 | HealthAI project | *US Navy 030423-N-6967M-090* (ICU monitoring) | U.S. Navy | Public domain |
