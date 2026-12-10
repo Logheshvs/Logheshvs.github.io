@@ -257,10 +257,13 @@ nav.sc .wrap{height:56px}
 .aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.5;background:radial-gradient(40% 35% at 20% 30%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),radial-gradient(35% 40% at 80% 20%,color-mix(in srgb,var(--acc2) 18%,transparent),transparent 70%),radial-gradient(40% 35% at 60% 85%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%);animation:drift 28s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(4%,3%,0) scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.aurora{animation:none}}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+html.gl .aurora,html.gl #circuit{display:none}
+html.gl .hero .grid-bg,html.gl .hero .orb{opacity:.35}
 </style>
 </head>
 <body>
-<a class="skip" href="#projects">Skip to projects</a><div class="aurora" aria-hidden="true"></div><canvas id="net" aria-hidden="true"></canvas><canvas id="rain" aria-hidden="true"></canvas><div id="circuit" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-gmail" viewBox="0 0 24 24"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#0A66C2"/><circle cx="6.5" cy="6.8" r="1.9" fill="#fff"/><rect x="4.8" y="9.5" width="3.4" height="9.7" fill="#fff"/><path fill="#fff" d="M10.3 9.5h3.2v1.4c.5-.9 1.7-1.7 3.3-1.7 3 0 3.6 2 3.6 4.5v5.5h-3.4v-4.9c0-1.2 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v5h-3.3z"/></symbol><symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol></svg><div id="bar"></div><div id="cur"></div><div id="spot"></div>
+<a class="skip" href="#projects">Skip to projects</a><canvas id="gl" aria-hidden="true"></canvas><div class="aurora" aria-hidden="true"></div><canvas id="net" aria-hidden="true"></canvas><canvas id="rain" aria-hidden="true"></canvas><div id="circuit" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-gmail" viewBox="0 0 24 24"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#0A66C2"/><circle cx="6.5" cy="6.8" r="1.9" fill="#fff"/><rect x="4.8" y="9.5" width="3.4" height="9.7" fill="#fff"/><path fill="#fff" d="M10.3 9.5h3.2v1.4c.5-.9 1.7-1.7 3.3-1.7 3 0 3.6 2 3.6 4.5v5.5h-3.4v-4.9c0-1.2 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v5h-3.3z"/></symbol><symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol></svg><div id="bar"></div><div id="cur"></div><div id="spot"></div>
 
 <nav><div class="wrap">
   <a href="#home" class="logo" aria-label="Loghesh Vijayakumar Santhi, Data Analyst"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
@@ -609,6 +612,58 @@ if(!calm&&matchMedia('(hover:hover)').matches){
   addEventListener('resize',()=>{size();if(calm)frame()});
   new MutationObserver(()=>{tint();if(calm)frame()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   tint();size();frame();
+})();
+
+// live wallpaper layer 0: full-screen WebGL "data landscape" (flowing contour field)
+(function(){
+  const cv=$('#gl');if(!cv)return;
+  const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power',preserveDrawingBuffer:false});
+  if(!gl)return;                                         // no WebGL: the CSS aurora stays as the fallback
+  const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const FS=[
+  'precision highp float;',
+  'uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;uniform vec3 c1;uniform vec3 c2;uniform vec3 bg;',
+  'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+  'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+  'float fbm(vec2 p){float a=.5,v=0.;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
+  'void main(){',
+  ' vec2 uv=gl_FragCoord.xy/r;vec2 p=(uv-.5)*vec2(r.x/r.y,1.)*2.4;p.y+=s*.7;',
+  ' vec2 d=uv-m;float dist=length(d*vec2(r.x/r.y,1.));p+=normalize(d+1e-4)*exp(-dist*5.)*.35*sin(t*.8-dist*9.);',  // cursor ripple
+  ' float q=fbm(p+t*.045);float w=fbm(p+2.4*q+vec2(0.,t*.035));',
+  ' float lv=w*11.;float l=abs(fract(lv)-.5);',
+  ' float line=1.-smoothstep(0.,.07,l);float glow=exp(-l*16.)*.35;',
+  ' vec3 tint=mix(c1,c2,clamp(w*1.4+uv.x*.35-.2,0.,1.));',
+  ' float k=line*.26+glow*.10+w*w*.08;',
+  ' k*=mix(.55,1.,smoothstep(.0,.7,distance(uv,vec2(.5,.45))));',   // calmer toward the middle, brighter at the edges
+  ' vec3 col=bg+(tint-bg)*k;',
+  ' gl_FragColor=vec4(col,1.);}'].join('\n');
+  function sh(type,src){const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn('shader:',gl.getShaderInfoLog(o));return null}return o}
+  const v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS);if(!v||!f)return;
+  const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn('link failed');return}
+  gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U=k=>gl.getUniformLocation(pr,k);const u={r:U('r'),t:U('t'),m:U('m'),s:U('s'),c1:U('c1'),c2:U('c2'),bg:U('bg')};
+  const rgb=name=>{const e=document.createElement('i');e.style.color=getComputedStyle(document.documentElement).getPropertyValue(name);document.body.append(e);const m=getComputedStyle(e).color.match(/[\d.]+/g);e.remove();return m?m.slice(0,3).map(x=>x/255):[0,0,0]};
+  function colours(){gl.uniform3fv(u.c1,rgb('--acc'));gl.uniform3fv(u.c2,rgb('--acc2'));gl.uniform3fv(u.bg,rgb('--bg'))}
+  const SCALE=.5;                                       // render at half resolution: cheap, and the soft look suits the effect
+  function size(){const d=Math.min(devicePixelRatio||1,1.5)*SCALE;cv.width=Math.max(2,innerWidth*d|0);cv.height=Math.max(2,innerHeight*d|0);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u.r,cv.width,cv.height)}
+  let tx=.5,ty=.5,mx=.5,my=.5,sc=0,tsc=0,last=0,run=true,T=0;
+  addEventListener('mousemove',e=>{tx=e.clientX/innerWidth;ty=1-e.clientY/innerHeight},{passive:true});
+  addEventListener('scroll',()=>{tsc=scrollY/innerHeight},{passive:true});
+  function draw(now){
+    if(!run)return;
+    if(!calm&&now-last<24){requestAnimationFrame(draw);return}      // cap ~40 fps
+    const dt=Math.min((now-last)/1000,.1);last=now;if(!calm)T+=dt;
+    mx+=(tx-mx)*.06;my+=(ty-my)*.06;sc+=(tsc-sc)*.05;
+    gl.uniform1f(u.t,T);gl.uniform2f(u.m,mx,my);gl.uniform1f(u.s,sc);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    if(!calm)requestAnimationFrame(draw)}
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){last=performance.now();requestAnimationFrame(draw)}});   // no work in hidden tabs
+  addEventListener('resize',()=>{size();if(calm)draw(0)});
+  new MutationObserver(()=>{colours();if(calm)draw(0)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  size();colours();document.documentElement.classList.add('gl');requestAnimationFrame(draw);
 })();
 
 // live wallpaper layer 2: code streams in the side margins (only where there is empty space)
