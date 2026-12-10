@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -735,7 +735,7 @@ $('#y').textContent=new Date().getFullYear();
 // theme (remembered)
 const root=document.documentElement,tb=$('#theme');
 const setT=t=>{root.dataset.theme=t;const toLight=t==='dark';tb.querySelector('i').textContent=toLight?'☀':'☾';tb.querySelector('span').textContent=toLight?'Light mode':'Dark mode';tb.setAttribute('aria-label','Switch to '+(toLight?'light':'dark')+' mode');tb.title='Switch to '+(toLight?'light':'dark')+' mode';try{localStorage.theme=t}catch(e){}};
-setT((()=>{try{return localStorage.theme}catch(e){}})()||'dark');
+setT((()=>{try{return localStorage.theme}catch(e){}})()||"light");
 tb.onclick=()=>setT(root.dataset.theme==='dark'?'light':'dark');
 
 // typing line

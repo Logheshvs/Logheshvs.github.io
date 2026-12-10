@@ -56,7 +56,7 @@ It is one hand-written `index.html` with no framework, no bundler and no build s
 - **Image-led experience timeline** with a scroll-driven progress line and lit-up nodes.
 - **Project cards** with filters (All / Research / Analytics / Power BI) and expandable case studies.
 - **Certificate gallery** with framed thumbnails and verification links.
-- **Dark and light themes**, labelled by the action ("Light mode" / "Dark mode"), remembered between visits.
+- **Light theme by default and a dark theme**, labelled by the action ("Dark mode" / "Light mode"), remembered between visits.
 - **Gmail, LinkedIn and GitHub** shortcuts. The email link opens a Gmail compose window, and there is also a normal mail-app link.
 - **Responsive** from 320 px phones to large desktops, with a hamburger menu on small screens.
 
@@ -78,7 +78,7 @@ The site was designed and built step by step with an AI coding assistant ([Claud
 | Decision | Why |
 |---|---|
 | Single file, no framework | Nothing to install or break. Fast to load, easy to host anywhere. |
-| Dark theme with teal and violet accents | Suits a data and tech identity. A light theme is one click away. |
+| Light theme by default, with a dark theme one click away | Light reads as clean and professional for first-time visitors; dark suits the tech look and the code rain. The choice is remembered. |
 | Manrope, DM Serif Display, DM Mono | A clean sans for reading, a serif for personality, a mono for labels. |
 | Numbered sections with big outlined numerals | Gives each section a clear entrance and a sense of progress. |
 | Real photos and logos on thumbnails | Visual anchors make cards feel finished and keep attention. |
