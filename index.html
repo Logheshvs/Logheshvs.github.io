@@ -260,6 +260,9 @@ nav.sc .wrap{height:56px}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 html.gl .aurora,html.gl #circuit{display:none}
 html.gl .hero .grid-bg,html.gl .hero .orb{opacity:.35}
+nav ul a,.nr .btn{white-space:nowrap}
+nav ul{gap:18px}
+@media(max-width:1320px){nav .soc{display:none}}
 </style>
 </head>
 <body>
@@ -277,11 +280,11 @@ html.gl .hero .grid-bg,html.gl .hero .orb{opacity:.35}
 </svg><span class="lt"><b>Loghesh Vijayakumar Santhi</b><small>DATA ANALYST</small></span></a>
   <ul>
     <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#demo">Demo</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#certs">Certificates</a></li>
-    <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nr"><div class="soc"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=vsloghesh23@gmail.com&su=Hello%20Loghesh" target="_blank" rel="noopener" aria-label="Email me on Gmail" title="Gmail"><svg class="ico" aria-hidden="true"><use href="#i-gmail"/></svg></a><a href="https://www.linkedin.com/in/loghesh" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg></a><a href="https://github.com/Logheshvs" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg></a></div><button id="theme" aria-label="Toggle light and dark theme">☾</button><a href="#contact" class="btn g">Hire me</a></div>
@@ -327,6 +330,17 @@ html.gl .hero .grid-bg,html.gl .hero .orb{opacity:.35}
 </div></div>
 
 
+
+<section id="skills" class="skills"><div class="wrap">
+  <h2>Skills &amp; <span>tools</span></h2>
+  <p class="sub">What I use day to day.</p>
+  <div class="grid">
+    <div class="card reveal"><div class="sth" aria-hidden="true"><span>📊</span></div><h3>BI &amp; Analysis</h3><div class="chips"><span>Excel</span><span>Power BI</span><span>Tableau</span></div></div>
+    <div class="card reveal"><div class="sth" aria-hidden="true"><span>🐍</span></div><h3>Languages</h3><div class="chips"><span>SQL</span><span>Python (Pandas)</span><span>R</span></div></div>
+    <div class="card reveal"><div class="sth" aria-hidden="true"><span>🧭</span></div><h3>Business Analysis</h3><div class="chips"><span>Requirements Gathering</span><span>User Stories</span><span>Process Mapping</span><span>Jira</span><span>Confluence</span><span>Agile / Scrum</span></div></div>
+    
+  </div>
+</div></section>
 
 <section id="projects" class="alt"><div class="wrap">
   <h2>Selected <span>projects</span></h2>
@@ -512,16 +526,7 @@ html.gl .hero .grid-bg,html.gl .hero .orb{opacity:.35}
   </div>
 </div></section>
 
-<section id="skills" class="skills"><div class="wrap">
-  <h2>Skills &amp; <span>tools</span></h2>
-  <p class="sub">What I use day to day.</p>
-  <div class="grid">
-    <div class="card reveal"><div class="sth" aria-hidden="true"><span>📊</span></div><h3>BI &amp; Analysis</h3><div class="chips"><span>Excel</span><span>Power BI</span><span>Tableau</span></div></div>
-    <div class="card reveal"><div class="sth" aria-hidden="true"><span>🐍</span></div><h3>Languages</h3><div class="chips"><span>SQL</span><span>Python (Pandas)</span><span>R</span></div></div>
-    <div class="card reveal"><div class="sth" aria-hidden="true"><span>🧭</span></div><h3>Business Analysis</h3><div class="chips"><span>Requirements Gathering</span><span>User Stories</span><span>Process Mapping</span><span>Jira</span><span>Confluence</span><span>Agile / Scrum</span></div></div>
-    <div class="card reveal"><div class="sth" aria-hidden="true"><span>🏅</span></div><h3>Certifications</h3><div class="chips"><span>Applied ML in Python (U. Michigan, 2022)</span><span>Power BI (Data Science Lab, 2022)</span><span>AWS Academy Cloud Foundations</span></div></div>
-  </div>
-</div></section>
+
 
 <section id="contact" class="contact alt"><div class="wrap">
   <h2>Let's <span>work together</span></h2>
@@ -614,7 +619,7 @@ if(!calm&&matchMedia('(hover:hover)').matches){
   tint();size();frame();
 })();
 
-// live wallpaper layer 0: full-screen WebGL "data landscape" (flowing contour field)
+// live wallpaper layer 0: WebGL scene cycle (contours -> ribbons -> grid terrain -> radar dots), morphing with time and scroll
 (function(){
   const cv=$('#gl');if(!cv)return;
   const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power',preserveDrawingBuffer:false});
@@ -626,17 +631,35 @@ if(!calm&&matchMedia('(hover:hover)').matches){
   'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
   'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
   'float fbm(vec2 p){float a=.5,v=0.;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
+  // scene 0: flowing topographic contours -> (intensity, tint)
+  'vec2 s0(vec2 uv,float asp){vec2 p=(uv-.5)*vec2(asp,1.)*2.4;float q=fbm(p+t*.09);float w=fbm(p+2.4*q+vec2(0.,t*.07));',
+  ' float l=abs(fract(w*11.)-.5);float line=1.-smoothstep(0.,.07,l);',
+  ' return vec2(line*.28+exp(-l*16.)*.10+w*w*.08,clamp(w*1.4+uv.x*.35-.2,0.,1.));}',
+  // scene 1: silky aurora ribbons
+  'vec2 s1(vec2 uv,float asp){float k=0.;for(int i=0;i<4;i++){float fi=float(i);',
+  ' float y=.28+fi*.17+.11*sin(uv.x*(2.2+fi*.5)+t*(.35+fi*.12)+fi*2.)+.05*sin(uv.x*7.+t*.5+fi);',
+  ' float d=uv.y-y;k+=exp(-d*d*(260.-fi*40.))*(.55-fi*.07)+exp(-abs(d)*7.)*.06;}',
+  ' return vec2(k*.85,clamp(uv.x+.25*sin(t*.2+uv.y*3.),0.,1.));}',
+  // scene 2: perspective data-grid terrain rolling toward you
+  'vec2 s2(vec2 uv,float asp){float hy=.55;float yy=hy-uv.y;float k=exp(-abs(uv.y-hy)*9.)*.28;',
+  ' if(yy>0.){float z=.28/yy;float x=(uv.x-.5)*z*asp;float wv=.12*sin(x*1.3+t*.6)+.08*sin(z*1.7-t*.8);',
+  '  float gx=abs(fract(x)-.5),gz=abs(fract(z+t*.55+wv)-.5);float w=.035*z;',
+  '  float line=max(1.-smoothstep(0.,w,gx),1.-smoothstep(0.,w,gz));k+=line*smoothstep(0.,.3,yy)*.75;}',
+  ' return vec2(k,clamp(uv.y*1.4+.1*sin(t*.3),0.,1.));}',
+  // scene 3: pulsing dot-matrix radar
+  'vec2 s3(vec2 uv,float asp){vec2 p=(uv-vec2(.5,.45))*vec2(asp,1.);float dist=length(p);vec2 g=fract(p*16.)-.5;float d=length(g);',
+  ' float rad=.12+.13*sin(dist*9.-t*1.3);float dot_=smoothstep(rad,rad-.05,d)*step(0.,rad);',
+  ' float ring=exp(-abs(fract(dist*1.3-t*.18)-.5)*24.)*.15;',
+  ' return vec2(dot_*.40+ring,clamp(dist*1.3,0.,1.));}',
+  'vec2 sc(float id,vec2 uv,float asp){if(id<.5)return s0(uv,asp);if(id<1.5)return s1(uv,asp);if(id<2.5)return s2(uv,asp);return s3(uv,asp);}',
   'void main(){',
-  ' vec2 uv=gl_FragCoord.xy/r;vec2 p=(uv-.5)*vec2(r.x/r.y,1.)*2.4;p.y+=s*.7;',
-  ' vec2 d=uv-m;float dist=length(d*vec2(r.x/r.y,1.));p+=normalize(d+1e-4)*exp(-dist*5.)*.35*sin(t*.8-dist*9.);',  // cursor ripple
-  ' float q=fbm(p+t*.045);float w=fbm(p+2.4*q+vec2(0.,t*.035));',
-  ' float lv=w*11.;float l=abs(fract(lv)-.5);',
-  ' float line=1.-smoothstep(0.,.07,l);float glow=exp(-l*16.)*.35;',
-  ' vec3 tint=mix(c1,c2,clamp(w*1.4+uv.x*.35-.2,0.,1.));',
-  ' float k=line*.26+glow*.10+w*w*.08;',
-  ' k*=mix(.55,1.,smoothstep(.0,.7,distance(uv,vec2(.5,.45))));',   // calmer toward the middle, brighter at the edges
-  ' vec3 col=bg+(tint-bg)*k;',
-  ' gl_FragColor=vec4(col,1.);}'].join('\n');
+  ' float asp=r.x/r.y;vec2 uv=gl_FragCoord.xy/r;',
+  ' vec2 d=uv-m;float dist=length(d*vec2(asp,1.));uv+=normalize(d+1e-4)*exp(-dist*5.)*.03*sin(t*.8-dist*9.);',   // cursor ripple
+  ' float pos=s*.5+t/16.;float fl=floor(pos);float f=pos-fl;float id=mod(fl,4.);float nx=mod(fl+1.,4.);',
+  ' vec2 a=sc(id,uv,asp);if(f>.72){vec2 b=sc(nx,uv,asp);a=mix(a,b,smoothstep(.72,1.,f));}',       // smooth morph into the next scene
+  ' vec3 tint=mix(c1,c2,a.y);',
+  ' float k=a.x*mix(.55,1.,smoothstep(.0,.7,distance(uv,vec2(.5,.45))));',   // calmer toward the middle
+  ' gl_FragColor=vec4(bg+(tint-bg)*k,1.);}'].join('\n');
   function sh(type,src){const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn('shader:',gl.getShaderInfoLog(o));return null}return o}
   const v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS);if(!v||!f)return;
   const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);
@@ -647,7 +670,7 @@ if(!calm&&matchMedia('(hover:hover)').matches){
   const U=k=>gl.getUniformLocation(pr,k);const u={r:U('r'),t:U('t'),m:U('m'),s:U('s'),c1:U('c1'),c2:U('c2'),bg:U('bg')};
   const rgb=name=>{const e=document.createElement('i');e.style.color=getComputedStyle(document.documentElement).getPropertyValue(name);document.body.append(e);const m=getComputedStyle(e).color.match(/[\d.]+/g);e.remove();return m?m.slice(0,3).map(x=>x/255):[0,0,0]};
   function colours(){gl.uniform3fv(u.c1,rgb('--acc'));gl.uniform3fv(u.c2,rgb('--acc2'));gl.uniform3fv(u.bg,rgb('--bg'))}
-  const SCALE=.5;                                       // render at half resolution: cheap, and the soft look suits the effect
+  const SCALE=.5;                                       // half resolution: cheap, and the soft look suits the effect
   function size(){const d=Math.min(devicePixelRatio||1,1.5)*SCALE;cv.width=Math.max(2,innerWidth*d|0);cv.height=Math.max(2,innerHeight*d|0);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u.r,cv.width,cv.height)}
   let tx=.5,ty=.5,mx=.5,my=.5,sc=0,tsc=0,last=0,run=true,T=0;
   addEventListener('mousemove',e=>{tx=e.clientX/innerWidth;ty=1-e.clientY/innerHeight},{passive:true});
@@ -663,6 +686,7 @@ if(!calm&&matchMedia('(hover:hover)').matches){
   document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){last=performance.now();requestAnimationFrame(draw)}});   // no work in hidden tabs
   addEventListener('resize',()=>{size();if(calm)draw(0)});
   new MutationObserver(()=>{colours();if(calm)draw(0)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  window.__glScene=p=>{T=p*16-sc*8;};                   // test hook: jump to scene position p
   size();colours();document.documentElement.classList.add('gl');requestAnimationFrame(draw);
 })();
 
