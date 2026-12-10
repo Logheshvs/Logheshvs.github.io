@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loghesh Vijayakumar Santhi | Data Analyst</title>
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="Loghesh Vijayakumar Santhi — Data Analyst">
+<meta property="og:type" content="website">
 <meta name="description" content="Data Analyst skilled in Excel, Power BI, SQL and Python. MSc Business Analytics, University of Galway, Ireland.">
 <script>try{var m=localStorage.motion;document.documentElement.classList.toggle("calm",m==="on"?false:m==="off"?true:matchMedia("(prefers-reduced-motion:reduce)").matches)}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -254,7 +257,7 @@ nav.sc .wrap{height:56px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--acc);color:var(--on);padding:10px 16px;border-radius:8px;font-weight:700;transition:top .2s}
 .skip:focus{top:12px}
-#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 0,transparent 22%,transparent 78%,#000 100%);mask-image:linear-gradient(90deg,#000 0,transparent 22%,transparent 78%,#000 100%)}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(0,0,0,.3),#000 100%);mask-image:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(0,0,0,.3),#000 100%)}
 .aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.5;background:radial-gradient(40% 35% at 20% 30%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),radial-gradient(35% 40% at 80% 20%,color-mix(in srgb,var(--acc2) 18%,transparent),transparent 70%),radial-gradient(40% 35% at 60% 85%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%);animation:drift 28s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(4%,3%,0) scale(1.08)}}
 html.calm .aurora{animation:none}
@@ -263,7 +266,7 @@ html.gl .aurora,html.gl #circuit{display:none}
 html.gl .hero .grid-bg,html.gl .hero .orb{opacity:.35}
 nav ul a,.nr .btn{white-space:nowrap}
 nav ul{gap:18px}
-@media(max-width:1320px){nav .soc{display:none}}
+@media(max-width:1480px){nav .soc{display:none}}
 .mbtn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:.82rem;cursor:pointer;white-space:nowrap;transition:.2s}
 .mbtn i{font-style:normal;color:var(--acc)}.mbtn:hover{border-color:var(--acc)}
 .mbtn[aria-pressed=true] i{animation:spin 6s linear infinite}
@@ -296,13 +299,13 @@ nav ul a{font-size:1rem}
 .eyebrow{font-size:.9rem}
 footer{font-size:1rem}
 /* scrims: soft frosted panels behind the main text blocks */
-.hero .wrap>div:first-child,.heroabout{background:color-mix(in srgb,var(--bg) 66%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:26px;padding:clamp(26px,3vw,46px)}
+.hero .wrap>div:first-child,.heroabout{background:color-mix(in srgb,var(--bg) 52%,transparent);-webkit-backdrop-filter:blur(3px) saturate(1.1);backdrop-filter:blur(3px) saturate(1.1);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:26px;padding:clamp(26px,3vw,46px)}
 .heroabout .a2photo{margin-top:-6px}
 .card{background:color-mix(in srgb,var(--card) 93%,transparent)}
 section:not(.hero) .wrap>h2,section:not(.hero) .wrap>.sub{text-shadow:0 0 18px var(--bg),0 0 6px var(--bg),0 0 2px var(--bg)}
 .hero h1{text-shadow:0 2px 24px color-mix(in srgb,var(--bg) 80%,transparent)}
 /* calmer wallpaper so it supports the content instead of competing with it */
-#gl{opacity:.85}#net{opacity:.55}#rain{opacity:.7}
+#gl{opacity:.45}#net{opacity:.35}#rain{opacity:.9}
 /* ---- oomph pass: logo tiles, image-led timeline, big section numerals ---- */
 section:not(.hero){counter-increment:sec}
 section:not(.hero) h2::before{counter-increment:none}
@@ -351,6 +354,52 @@ section:not(.hero) .wrap::before{content:"0" counter(sec);position:absolute;righ
 .pth .lg{position:absolute;right:12px;top:12px;z-index:2;background:#fff;border-radius:12px;padding:6px 10px;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .pth .lg img{height:48px;width:auto;display:block}.pth .lg.wide img{height:44px}
 .credit{font-size:.8rem;color:var(--mute);margin-top:10px}.credit a{color:inherit;text-decoration:underline}
+/* ---- world cup dashboard ---- */
+.champ{display:flex;gap:16px;align-items:center;padding:16px 20px;border-radius:16px;margin-bottom:18px;background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 22%,transparent),color-mix(in srgb,var(--acc2) 18%,transparent));border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line))}
+.champ .trophy{font-size:2.4rem;filter:drop-shadow(0 4px 12px rgba(255,200,60,.5))}
+.champ b{display:block;font-size:1.25rem;color:var(--text)}.champ small{color:var(--mute);font-size:.95rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.find input{font:inherit;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 5%,transparent);color:var(--text);min-width:200px}
+.find input:focus-visible{outline:2px solid var(--acc)}
+.wview{min-height:340px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{font:inherit;font-weight:700;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;transition:.2s}
+.chips button:hover{color:var(--text);border-color:var(--acc)}
+.chips button.on{background:linear-gradient(120deg,var(--acc),var(--acc2));color:var(--on);border-color:transparent;transform:translateY(-2px)}
+.trow{display:grid;grid-template-columns:34px minmax(120px,190px) 1fr 64px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.trow:first-of-type{border-top:0}
+.trow .pos{font-family:"DM Serif Display",serif;font-size:1.6rem;color:var(--acc)}
+.trow .nm{font-weight:700;color:var(--text);font-size:1.05rem}.trow .nm small{display:block;color:var(--mute);font-weight:500;font-size:.8rem}
+.trow .pts{font-size:1.6rem;font-weight:800;color:var(--text);text-align:right}.trow .pts small{display:block;font-size:.65rem;color:var(--mute);letter-spacing:.14em}
+.gb{display:grid;grid-template-columns:1fr 1fr;gap:3px;height:16px}
+.gb i{display:block;height:100%;background:var(--acc);border-radius:0 8px 8px 0;transform-origin:left;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.gb i.ga{background:var(--acc2);border-radius:8px 0 0 8px;justify-self:end}
+.glab{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mute);margin-top:4px}
+.q{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--text);margin-left:8px;vertical-align:middle}
+.legend{display:flex;gap:18px;font-size:.85rem;color:var(--mute);margin-top:12px;flex-wrap:wrap}.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;background:var(--acc);vertical-align:-1px}.legend .b::before{background:var(--acc2)}
+.sc{width:100%;height:auto;display:block}
+.sc text{font-family:"DM Mono",monospace;font-size:11px;fill:var(--mute)}
+.sc circle{transition:r .2s,opacity .25s,fill .25s;cursor:pointer;stroke:var(--bg);stroke-width:1.5}
+.sc circle:hover,.sc circle:focus-visible{r:10;outline:0;stroke:var(--text)}
+.sc .dim{opacity:.14}
+.boot{display:grid;gap:10px}
+.brow{display:grid;grid-template-columns:minmax(120px,190px) 1fr 40px;gap:14px;align-items:center}
+.brow .nm{font-weight:600;color:var(--text)}.brow .nm small{color:var(--mute);font-weight:500;margin-left:6px}
+.brow .tr{height:22px;border-radius:99px;background:color-mix(in srgb,var(--text) 6%,transparent);overflow:hidden}
+.brow .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.brow:first-child .tr i{box-shadow:0 0 18px var(--acc)}
+.brow b{font-size:1.2rem;color:var(--text);text-align:right}
+.sqlb{margin-top:18px}.sqlb summary{cursor:pointer;color:var(--acc);font-weight:600}
+.sqlb pre{margin-top:10px;padding:16px;border-radius:12px;background:color-mix(in srgb,#000 35%,var(--bg));color:#c9d1ea;font:500.85rem/1.6 "DM Mono",monospace;overflow:auto;white-space:pre}
+html[data-theme=light] .sqlb pre{background:#10162e}
+@media(max-width:640px){.trow{grid-template-columns:26px 1fr 52px}.trow .gbw{grid-column:1/-1;order:5}.brow{grid-template-columns:110px 1fr 32px}.find{width:100%}.find input{width:100%}}
+html.calm .gb i,html.calm .brow .tr i{transition:none}
+.legend .r::before{background:#ff7a90}.glab{display:grid;grid-template-columns:1fr 1fr;gap:3px}.glab span:first-child{text-align:right}.sc{max-height:520px}#menu{display:none}
+@media(max-width:1200px){#menu{display:inline-flex}nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--navbg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:6px clamp(24px,5vw,96px) 14px}nav.open ul{display:flex}nav ul a{display:block;padding:12px 0;font-size:1.05rem}nav ul a::after{display:none}}
+@media(max-width:640px){.nr .btn{display:none}.lt b{white-space:normal;font-size:.82rem;line-height:1.15}nav .wrap{gap:10px}.nr{gap:6px}.mbtn{padding:0 10px}}
+@media(max-width:400px){.lt small{display:none}.lt b{max-width:128px}}
+.sk-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+@media(max-width:560px){.heroabout .loc{left:0;right:auto;max-width:100%;white-space:normal}}
 </style>
 </head>
 <body>
@@ -366,7 +415,7 @@ section:not(.hero) .wrap::before{content:"0" counter(sec);position:absolute;righ
 <polyline points="10,21 21,13 29,17 38,7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="10" cy="21" r="3" fill="#fff"/><circle cx="21" cy="13" r="3" fill="#fff"/><circle cx="29" cy="17" r="3" fill="#fff"/><circle cx="38" cy="7" r="3" fill="#4fd1c5"/>
 </svg><span class="lt"><b>Loghesh Vijayakumar Santhi</b><small>DATA ANALYST</small></span></a>
-  <ul>
+  <ul id="navlinks">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -375,7 +424,7 @@ section:not(.hero) .wrap::before{content:"0" counter(sec);position:absolute;righ
     <li><a href="#certs">Certificates</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <div class="nr"><div class="soc"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=vsloghesh23@gmail.com&su=Hello%20Loghesh" target="_blank" rel="noopener" aria-label="Email me on Gmail" title="Gmail"><svg class="ico" aria-hidden="true"><use href="#i-gmail"/></svg></a><a href="https://www.linkedin.com/in/loghesh" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg></a><a href="https://github.com/Logheshvs" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg></a></div><button id="motion" class="mbtn" aria-pressed="true"><i aria-hidden="true">✦</i><span>Motion on</span></button><button id="theme" class="mbtn" aria-label="Switch to light mode"><i aria-hidden="true">☀</i><span>Light mode</span></button><a href="#contact" class="btn g">Hire me</a></div>
+  <div class="nr"><button id="menu" class="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><i>☰</i></button><div class="soc"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=vsloghesh23@gmail.com&su=Hello%20Loghesh" target="_blank" rel="noopener" aria-label="Email me on Gmail" title="Gmail"><svg class="ico" aria-hidden="true"><use href="#i-gmail"/></svg></a><a href="https://www.linkedin.com/in/loghesh" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg></a><a href="https://github.com/Logheshvs" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg></a></div><button id="motion" class="mbtn" aria-pressed="true"><i aria-hidden="true">✦</i><span>Motion on</span></button><button id="theme" class="mbtn" aria-label="Switch to light mode"><i aria-hidden="true">☀</i><span>Light mode</span></button><a href="#contact" class="btn g">Hire me</a></div>
 </div></nav>
 
 <header class="hero" id="home"><div class="grid-bg"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="wrap">
@@ -396,7 +445,7 @@ section:not(.hero) .wrap::before{content:"0" counter(sec);position:absolute;righ
     </div>
   </div>
   <div id="about" class="heroabout"><div class="a2photo reveal">
-    <img src="photo.png" alt="Loghesh Vijayakumar Santhi" loading="lazy">
+    <img src="photo.jpg" alt="Loghesh Vijayakumar Santhi" loading="lazy">
     <span class="loc">🎓 MSc · University of Galway, Ireland</span>
   </div>
   <div class="a2text reveal">
@@ -526,20 +575,27 @@ section:not(.hero) .wrap::before{content:"0" counter(sec);position:absolute;righ
 
 <section id="demo"><div class="wrap">
   <h2>Interactive <span>dashboard demo</span></h2>
-  <p class="sub">A small taste of how I present numbers. Pick a metric, switch the view, hover the chart.</p>
+  <p class="sub">FIFA World Cup 2026, explored the way I would hand it to a stakeholder: headline numbers first, then drill-downs you can click, hover and search.</p>
   <div class="card dash reveal" id="dash">
-    <div class="dtop">
-      <div class="tabs" id="metrics" role="tablist"></div>
-      <div class="seg" id="mode"><button class="on" data-m="line">Line</button><button data-m="bars">Bars</button></div>
-    </div>
+    <div class="champ"><span class="trophy" aria-hidden="true">🏆</span><div><b>Spain won the 2026 World Cup</b><small>1–0 after extra time vs Argentina · MetLife Stadium, 19 July 2026 · Golden Boot: Kylian Mbappé (10) · Golden Ball: Rodri</small></div></div>
     <div class="kpis">
-      <div class="kpi"><small>Latest (Dec)</small><b id="k1">–</b></div>
-      <div class="kpi"><small>Change vs Jan</small><b id="k2">–</b><span class="dl" id="k2p"></span></div>
-      <div class="kpi"><small>12-month average</small><b id="k3">–</b></div>
-      <div class="kpi"><small>Peak month</small><b id="k4">–</b></div>
+      <div class="kpi"><small>Matches</small><b data-n="104">0</b></div>
+      <div class="kpi"><small>Goals</small><b data-n="308">0</b></div>
+      <div class="kpi"><small>Goals per match</small><b data-n="2.96" data-d="2">0</b></div>
+      <div class="kpi"><small>Total attendance</small><b data-n="6.81" data-d="2" data-s="M">0</b></div>
     </div>
-    <div class="cwrap" id="cwrap"><svg id="svg" viewBox="0 0 700 280" preserveAspectRatio="none" role="img" aria-label="Sample metric chart"></svg><div class="tip" id="tip"></div></div>
-    <p class="note">Illustrative sample data, not from a real project.</p>
+    <div class="dtop">
+      <div class="tabs" id="wtabs" role="tablist" aria-label="Dashboard views">
+        <button role="tab" class="on" aria-selected="true" data-v="groups">Group stage</button>
+        <button role="tab" aria-selected="false" data-v="teams">All 48 teams</button>
+        <button role="tab" aria-selected="false" data-v="boot">Golden Boot</button>
+      </div>
+      <label class="find" id="findw" hidden><span class="sr">Find a team</span><input id="find" list="tlist" placeholder="Find a team…" autocomplete="off"><datalist id="tlist"></datalist></label>
+    </div>
+    <div id="wview" class="wview" aria-live="polite"></div>
+    <div class="tip" id="tip"></div>
+    <details class="sqlb"><summary>Show the SQL behind this view</summary><pre id="sql"></pre></details>
+    <p class="note">Data: group tables, scorers and totals from the <a href="https://en.wikipedia.org/wiki/2026_FIFA_World_Cup" target="_blank" rel="noopener">2026 FIFA World Cup</a> Wikipedia article (sourced to FIFA). Built with plain HTML, SVG and JavaScript; the SQL shown is what the same view would look like in a database.</p>
   </div>
 </div></section>
 
@@ -586,7 +642,7 @@ section:not(.hero) .wrap::before{content:"0" counter(sec);position:absolute;righ
       <div class="when reveal"><b>2020 — 2023</b><span>Pune, India</span></div>
       <i class="node" aria-hidden="true">📊</i>
       <div class="card reveal">
-        <div class="pth ph"><img src="img/christ-campus.png" alt="" loading="lazy" style="object-position:50% 50%"><span class="cap">BSC · ECONOMICS &amp; ANALYTICS</span><span class="lg wide"><img src="img/christ-logo.png" alt=""></span></div>
+        <div class="pth ph"><img src="img/christ-campus.jpg" alt="" loading="lazy" style="object-position:50% 50%"><span class="cap">BSC · ECONOMICS &amp; ANALYTICS</span><span class="lg wide"><img src="img/christ-logo.png" alt=""></span></div>
         <span class="badge">Aug 2020 – Aug 2023 · Undergraduate</span>
         <h3>BSc Economics &amp; Analytics</h3><p class="org">Christ (Deemed to be University), Pune</p>
         <p>Undergraduate degree combining economics with data analytics.</p>
@@ -819,33 +875,31 @@ if(!calm&&matchMedia('(hover:hover)').matches){
   size();colours();document.documentElement.classList.add('gl');requestAnimationFrame(draw);
 })();
 
-// live wallpaper layer 2: code streams in the side margins (only where there is empty space)
+// live wallpaper layer 2: Matrix-style code rain over the whole page (dimmed behind the content so text stays readable)
 (function(){
-  const cv=$('#rain'),cx=cv.getContext('2d');let w,h,cols=[],fs=14,col='79,209,197',last=0,run=true;
-  const G='01{}<>/=;()[]#$%&*+-ΣΔλπ∑≈';
-  const tint=()=>{const t=document.createElement('i');t.style.color=getComputedStyle(document.documentElement).getPropertyValue('--acc');document.body.append(t);const m=getComputedStyle(t).color.match(/\d+/g);t.remove();if(m)col=m.slice(0,3).join(',')};
+  const cv=$('#rain'),cx=cv.getContext('2d');let w,h,cols=[],fs=16,col='0,255,65',last=0,run=true;
+  const G='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789:.=*+-<>';
+  const tint=()=>{col=document.documentElement.dataset.theme==='light'?'0,120,50':'0,255,65'};
   function build(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);cx.font=fs+'px "DM Mono",ui-monospace,monospace';
-    const content=Math.min(w,1600)-2*Math.max(24,Math.min(96,w*.05)),m=(w-content)/2;cols=[];
-    if(m<70)return;                                   // no spare margin on small screens: draw nothing
-    const n=Math.floor((m-20)/22);
-    for(let i=0;i<n;i++)for(const side of [0,1]){const x=side?w-18-i*22-fs:18+i*22;if(Math.random()<.55)cols.push({x,y:Math.random()*h,v:.6+Math.random()*1.4,len:8+Math.random()*14|0,off:(i/n)})}
-  }
+    cols=[];const n=Math.floor(w/fs);for(let i=0;i<n;i++)if(Math.random()<.92)cols.push({x:i*fs,y:Math.random()*h*1.2,v:1.2+Math.random()*3,len:10+Math.random()*26|0,s:i})}
   function draw(now){
     if(run&&!calm&&now-last<33){requestAnimationFrame(draw);return}   // cap ~30fps
     last=now;cx.clearRect(0,0,w,h);
     for(const c of cols){
       for(let k=0;k<c.len;k++){const y=c.y-k*fs;if(y<-fs||y>h+fs)continue;
-        const a=(1-k/c.len)*(1-c.off*.75)*.5;                       // brighter near the content-side? no: fade toward the screen edge
-        cx.fillStyle='rgba('+col+','+(k===0?Math.min(.9,a+.35):a)+')';
-        cx.fillText(G[(c.x*7+(y/fs|0)*13+(now/400|0)*(k===0?1:0))%G.length|0],c.x,y)}
-      if(!calm){c.y+=c.v;if(c.y-c.len*fs>h){c.y=-fs;c.v=.6+Math.random()*1.4}}
+        const a=Math.pow(1-k/c.len,1.3),g=G[((c.s*31+(y/fs|0)*17+(now/(k?900:120)|0)*(k?(c.s%3===0?1:0):1))%G.length+G.length)%G.length];
+        cx.fillStyle=k===0?'rgba(215,255,225,.95)':'rgba('+col+','+a+')';cx.fillText(g,c.x,y)}
+      if(!calm){c.y+=c.v;if(c.y-c.len*fs>h){c.y=-fs;c.v=1.2+Math.random()*3;c.len=10+Math.random()*26|0}}
     }
     if(run&&!calm)requestAnimationFrame(draw)}
-  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run&&!calm)requestAnimationFrame(draw)});   // stop work in hidden tabs
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run&&!calm){last=0;requestAnimationFrame(draw)}});   // stop work in hidden tabs
   addEventListener('resize',()=>{build();if(calm)draw(0)});
   new MutationObserver(()=>{tint();if(calm)draw(0)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   tint();build();requestAnimationFrame(draw);
 })();
+
+// mobile menu
+(function(){const n=$("nav"),b=$("#menu");const set=o=>{n.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Close menu":"Open menu")};b.onclick=()=>set(!n.classList.contains("open"));$$("#navlinks a").forEach(a=>a.addEventListener("click",()=>set(false)));addEventListener("keydown",e=>{if(e.key==="Escape")set(false)})})();
 
 // experience timeline: the glowing line fills as you scroll, nodes light up when reached
 (function(){
@@ -861,53 +915,59 @@ $('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   $$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
   $$('#plist .card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.t!==b.dataset.f))};
 
-// dashboard demo (sample data)
-const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const DM={
- 'Monthly sales':{d:[42,46,45,52,49,58,61,57,66,72,70,80],u:'k units',up:true,dec:0},
- 'Delivery delay':{d:[18,17,18,16,15,14,13,13,11,10,9,8],u:'%',up:false,dec:0},
- 'Customer satisfaction':{d:[71,72,74,73,76,78,77,80,82,83,85,86],u:'/100',up:true,dec:0}};
-const svg=$('#svg'),tip=$('#tip'),W=700,H=280,P={l:38,r:14,t:18,b:30};
-let cur='Monthly sales',mode='line',data=[];
-const sx=i=>P.l+i*(W-P.l-P.r)/11, NS='http://www.w3.org/2000/svg';
-function curve(pts){let p='M'+pts[0][0]+','+pts[0][1];for(let i=0;i<pts.length-1;i++){const a=pts[i-1]||pts[i],b=pts[i],c=pts[i+1],d=pts[i+2]||c;
-  p+=' C'+(b[0]+(c[0]-a[0])/6)+','+(b[1]+(c[1]-a[1])/6)+' '+(c[0]-(d[0]-b[0])/6)+','+(c[1]-(d[1]-b[1])/6)+' '+c[0]+','+c[1]}return p}
-function countTo(el,to,fmt){const st=performance.now();(function f(n){const p=calm?1:Math.min((n-st)/900,1),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(f)})(st)}
-function draw(){
-  const m=DM[cur];data=m.d;const lo=Math.min(...data),hi=Math.max(...data),pad=(hi-lo)*.18||1,mn=lo-pad,mx=hi+pad;
-  const sy=v=>P.t+(1-(v-mn)/(mx-mn))*(H-P.t-P.b);
-  let h='<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".45"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--acc2)"/></linearGradient></defs>';
-  for(let g=0;g<4;g++){const v=mn+(mx-mn)*g/3,y=sy(v);h+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-dasharray="3 5"/><text x="'+(P.l-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+Math.round(v)+'</text>'}
-  MO.forEach((t,i)=>{h+='<text x="'+sx(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+t+'</text>'});
-  const pts=data.map((v,i)=>[sx(i),sy(v)]);
-  if(mode==='line'){
-    const d=curve(pts);
-    h+='<path class="area" d="'+d+' L'+sx(11)+','+(H-P.b)+' L'+sx(0)+','+(H-P.b)+' Z" fill="url(#ag)"/><path id="ln" d="'+d+'" fill="none" stroke="url(#lg2)" stroke-width="3.2" stroke-linecap="round"/>';
-    pts.forEach((p,i)=>{h+='<circle class="dot" cx="'+p[0]+'" cy="'+p[1]+'" r="3.6" fill="var(--card)" stroke="var(--acc)" stroke-width="2" style="animation-delay:'+(.5+i*.06)+'s"/>'});
-  }else{
-    const bw=(W-P.l-P.r)/12*.55;
-    data.forEach((v,i)=>{const y=sy(v);h+='<rect class="bar" x="'+(sx(i)-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+(H-P.b-y)+'" rx="5" fill="url(#lg2)" style="animation-delay:'+(i*.05)+'s;transform-origin:'+sx(i)+'px '+(H-P.b)+'px"/>'});
-  }
-  h+='<line id="cl" y1="'+P.t+'" y2="'+(H-P.b)+'" stroke="var(--acc)" stroke-opacity=".5" stroke-dasharray="4 4" opacity="0"/><circle id="hd" r="6" fill="var(--acc)" stroke="var(--bg)" stroke-width="3" opacity="0"/>';
-  svg.innerHTML=h;svg._sy=sy;
-  const ln=$('#ln');if(ln&&!calm){const L=ln.getTotalLength();ln.style.strokeDasharray=L;ln.style.strokeDashoffset=L;ln.getBoundingClientRect();ln.style.transition='stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)';ln.style.strokeDashoffset=0}
-  const first=data[0],last=data[11],ch=(last-first)/first*100,good=m.up?ch>=0:ch<=0,pk=data.indexOf(m.up?hi:lo);
-  countTo($('#k1'),last,v=>Math.round(v)+' '+m.u);
-  countTo($('#k2'),Math.abs(ch),v=>(ch>=0?'+':'−')+v.toFixed(0)+'%');
-  const pl=$('#k2p');pl.textContent=good?'▲ improving':'▼ worsening';pl.className='dl '+(good?'good':'bad');
-  countTo($('#k3'),data.reduce((a,b)=>a+b)/12,v=>v.toFixed(1)+' '+m.u);
-  $('#k4').textContent=MO[pk]+' · '+data[pk]+' '+m.u;
+// dashboard demo: FIFA World Cup 2026 (real data, see source note in the page)
+const WC={"A":[["Mexico",3,0,0,6,0,6,9],["South Africa",1,1,1,2,3,-1,4],["South Korea",1,0,2,2,3,-1,3],["Czech Republic",0,1,2,2,6,-4,1]],"B":[["Switzerland",2,1,0,7,3,4,7],["Canada",1,1,1,8,3,5,4],["Bosnia and Herzegovina",1,1,1,5,6,-1,4],["Qatar",0,1,2,2,10,-8,1]],"C":[["Brazil",2,1,0,7,1,6,7],["Morocco",2,1,0,6,3,3,7],["Scotland",1,0,2,1,4,-3,3],["Haiti",0,0,3,2,8,-6,0]],"D":[["United States",2,0,1,8,4,4,6],["Australia",1,1,1,2,2,0,4],["Paraguay",1,1,1,2,4,-2,4],["Turkey",1,0,2,3,5,-2,3]],"E":[["Germany",2,0,1,10,4,6,6],["Ivory Coast",2,0,1,4,2,2,6],["Ecuador",1,1,1,2,2,0,4],["Curaçao",0,1,2,1,9,-8,1]],"F":[["Netherlands",2,1,0,10,4,6,7],["Japan",1,2,0,7,3,4,5],["Sweden",1,1,1,7,7,0,4],["Tunisia",0,0,3,2,12,-10,0]],"G":[["Belgium",1,2,0,6,2,4,5],["Egypt",1,2,0,5,3,2,5],["Iran",0,3,0,3,3,0,3],["New Zealand",0,1,2,4,10,-6,1]],"H":[["Spain",2,1,0,5,0,5,7],["Cape Verde",0,3,0,2,2,0,3],["Uruguay",0,2,1,3,4,-1,2],["Saudi Arabia",0,2,1,1,5,-4,2]],"I":[["France",3,0,0,10,2,8,9],["Norway",2,0,1,8,7,1,6],["Senegal",1,0,2,8,6,2,3],["Iraq",0,0,3,1,12,-11,0]],"J":[["Argentina",3,0,0,8,1,7,9],["Austria",1,1,1,6,6,0,4],["Algeria",1,1,1,5,7,-2,4],["Jordan",0,0,3,3,8,-5,0]],"K":[["Colombia",2,1,0,4,1,3,7],["Portugal",1,2,0,6,1,5,5],["DR Congo",1,1,1,4,3,1,4],["Uzbekistan",0,0,3,2,11,-9,0]],"L":[["England",2,1,0,6,2,4,7],["Croatia",2,0,1,5,5,0,6],["Ghana",1,1,1,2,2,0,4],["Panama",0,0,3,0,4,-4,0]]};
+const BOOT=[['Kylian Mbappé','France',10],['Lionel Messi','Argentina',8],['Jude Bellingham','England',7],['Erling Haaland','Norway',7],['Harry Kane','England',6],['Ousmane Dembélé','France',6],['Mikel Oyarzabal','Spain',5],['Vinícius Júnior','Brazil',4],['Julián Quiñones','Mexico',4],['Ismaïla Sarr','Senegal',4]];
+const TEAMS=[];Object.keys(WC).forEach(g=>WC[g].forEach((r,i)=>TEAMS.push({g,pos:i+1,n:r[0],w:r[1],d:r[2],l:r[3],gf:r[4],ga:r[5],gd:r[6],pts:r[7]})));
+const SQL={
+ groups:g=>`SELECT team, wins, draws, losses,\n       goals_for, goals_against,\n       goals_for - goals_against AS goal_diff,\n       wins*3 + draws          AS points\nFROM   group_stage\nWHERE  grp = '${g}'\nORDER  BY points DESC, goal_diff DESC;`,
+ teams:()=>`SELECT team, grp, goals_for, goals_against, points\nFROM   group_stage\nORDER  BY points DESC, goals_for DESC;  -- 48 rows, plotted as a scatter`,
+ boot:()=>`SELECT player, team, COUNT(*) AS goals\nFROM   goals\nWHERE  own_goal = FALSE\nGROUP  BY player, team\nORDER  BY goals DESC\nLIMIT  10;`};
+const V=$('#wview'),tip=$('#tip'),dash=$('#dash');let view='groups',grp='A',focusTeam='';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function sql(){$('#sql').textContent=SQL[view](grp)}
+function renderGroups(){
+  const rows=TEAMS.filter(t=>t.g===grp),mx=Math.max(...rows.map(r=>Math.max(r.gf,r.ga)),1);
+  V.innerHTML='<div class="chips" role="group" aria-label="Pick a group">'+Object.keys(WC).map(g=>`<button class="${g===grp?'on':''}" data-g="${g}" aria-pressed="${g===grp}">${g}</button>`).join('')+'</div>'+
+  rows.map(r=>`<div class="trow"><span class="pos">${r.pos}</span><div class="nm">${esc(r.n)}${r.pos<3?'<span class="q">TOP 2</span>':''}<small>${r.w}W · ${r.d}D · ${r.l}L</small></div>
+  <div class="gbw"><div class="gb"><i class="ga" data-w="${r.ga/mx*100}"></i><i data-w="${r.gf/mx*100}"></i></div><div class="glab"><span>${r.ga} conceded</span><span>${r.gf} scored · GD ${r.gd>0?'+':''}${r.gd}</span></div></div>
+  <div class="pts">${r.pts}<small>PTS</small></div></div>`).join('')+
+  '<div class="legend"><span>Goals scored</span><span class="b">Goals conceded</span></div>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>V.querySelectorAll('.gb i').forEach(i=>i.style.width=i.dataset.w+'%')));
 }
-svg.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;
-  let i=Math.round((x-P.l)/((W-P.l-P.r)/11));i=Math.max(0,Math.min(11,i));
-  const X=sx(i),Y=svg._sy(data[i]);
-  const cl=$('#cl'),hd=$('#hd');cl.setAttribute('x1',X);cl.setAttribute('x2',X);cl.setAttribute('opacity',1);hd.setAttribute('cx',X);hd.setAttribute('cy',Y);hd.setAttribute('opacity',1);
-  tip.innerHTML='<b>'+MO[i]+'</b>'+data[i]+' '+DM[cur].u;tip.style.opacity=1;
-  tip.style.left=Math.min(Math.max(X/W*r.width,50),r.width-50)+'px';tip.style.top=(Y/H*r.height-14)+'px'});
-svg.addEventListener('mouseleave',()=>{tip.style.opacity=0;const cl=$('#cl'),hd=$('#hd');if(cl){cl.setAttribute('opacity',0);hd.setAttribute('opacity',0)}});
-Object.keys(DM).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{cur=k;$$('#metrics button').forEach(x=>x.classList.toggle('on',x===b));draw()};if(k===cur)b.classList.add('on');$('#metrics').append(b)});
-$('#mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$$('#mode button').forEach(x=>x.classList.toggle('on',x===b));draw()};
-draw();
+function renderTeams(){
+  const W=760,H=420,P={l:52,r:20,t:16,b:44},mx=12,my=12,x=v=>P.l+v/mx*(W-P.l-P.r),y=v=>P.t+v/my*(H-P.t-P.b);   // y inverted: fewer conceded sits higher
+  let s=`<svg class="sc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter of goals scored against goals conceded for all 48 teams">`;
+  for(let i=0;i<=12;i+=2){s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${P.t}" y2="${H-P.b}" stroke="currentColor" opacity=".08"/><text x="${x(i)}" y="${H-P.b+18}" text-anchor="middle">${i}</text><line y1="${y(i)}" y2="${y(i)}" x1="${P.l}" x2="${W-P.r}" stroke="currentColor" opacity=".08"/><text x="${P.l-10}" y="${y(i)+4}" text-anchor="end">${i}</text>`}
+  s+=`<text x="${(W+P.l)/2}" y="${H-6}" text-anchor="middle">Goals scored →</text><text transform="translate(12 ${H/2}) rotate(-90)" text-anchor="middle">← more conceded · fewer conceded →</text>`;
+  s+=`<text x="${W-P.r-4}" y="${P.t+14}" text-anchor="end" style="fill:var(--acc)">strong attack, tight defence</text>`;
+  TEAMS.forEach((t,i)=>{const hit=!focusTeam||t.n===focusTeam,c=t.pts>=7?'var(--acc)':t.pts>=4?'var(--acc2)':'#ff7a90';
+    s+=`<circle cx="${x(t.gf)+((i*7)%5-2)}" cy="${y(t.ga)+((i*11)%5-2)}" r="${5+t.pts*.6}" fill="${c}" class="${hit?'':'dim'}" data-i="${i}" tabindex="0"><title>${esc(t.n)}: ${t.gf} scored, ${t.ga} conceded, ${t.pts} pts</title></circle>`});
+  V.innerHTML=s+'</svg><div class="legend"><span>7–9 pts</span><span class="b">4–6 pts</span><span style="--c:#ff7a90" class="r">0–3 pts</span></div>';
+  V.querySelector('.legend .r').style.setProperty('--x','1');
+}
+function renderBoot(){
+  V.innerHTML='<div class="boot">'+BOOT.map((b,i)=>`<div class="brow"><span class="nm">${esc(b[0])}<small>${b[1]}</small></span><div class="tr"><i data-w="${b[2]/10*100}"></i></div><b>${b[2]}</b></div>`).join('')+'</div><p class="note">Mbappé became the all-time leading World Cup goalscorer and the first player to win multiple Golden Boots.</p>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>V.querySelectorAll('.tr i').forEach(i=>i.style.width=i.dataset.w+'%')));
+}
+function render(){({groups:renderGroups,teams:renderTeams,boot:renderBoot})[view]();$('#findw').hidden=view!=='teams';sql()}
+$('#wtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;$$('#wtabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});tip.style.opacity=0;render()};
+V.onclick=e=>{const b=e.target.closest('[data-g]');if(b){grp=b.dataset.g;render()}};
+const tl=$('#tlist');TEAMS.map(t=>t.n).sort().forEach(n=>{const o=document.createElement('option');o.value=n;tl.append(o)});
+$('#find').oninput=e=>{const v=e.target.value.trim().toLowerCase();focusTeam=(TEAMS.find(t=>t.n.toLowerCase()===v)||{}).n||'';if(view==='teams')renderTeams()};
+function showTip(el){const t=TEAMS[el.dataset.i],r=el.getBoundingClientRect(),d=dash.getBoundingClientRect();
+  tip.innerHTML=`<b>${esc(t.n)} · Group ${t.g}</b>${t.w}W ${t.d}D ${t.l}L · ${t.gf}:${t.ga} · ${t.pts} pts`;tip.style.opacity=1;
+  tip.style.left=Math.min(Math.max(r.left-d.left+r.width/2,90),d.width-90)+'px';tip.style.top=(r.top-d.top-8)+'px'}
+V.addEventListener('mouseover',e=>{const c=e.target.closest('circle');if(c)showTip(c)});
+V.addEventListener('focusin',e=>{const c=e.target.closest('circle');if(c)showTip(c)});
+V.addEventListener('mouseout',e=>{if(e.target.closest('circle'))tip.style.opacity=0});
+V.addEventListener('focusout',()=>tip.style.opacity=0);
+// count up the headline numbers once, when the card scrolls into view
+new IntersectionObserver((en,o)=>{if(!en[0].isIntersecting)return;o.disconnect();
+  dash.querySelectorAll('.kpi b').forEach(b=>{const n=+b.dataset.n,d=+b.dataset.d||0,sfx=b.dataset.s||'',fin=()=>b.textContent=n.toFixed(d)+sfx;
+    if(calm){fin();return}const t0=performance.now();(function f(t){const p=Math.min((t-t0)/1100,1);b.textContent=(n*(1-Math.pow(1-p,3))).toFixed(d)+sfx;p<1?requestAnimationFrame(f):fin()})(t0)})},{threshold:.3}).observe(dash);
+render();
+
 </script>
 </body>
 </html>
