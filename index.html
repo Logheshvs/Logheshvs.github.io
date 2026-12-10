@@ -8,6 +8,7 @@
 <meta property="og:title" content="Loghesh Vijayakumar Santhi — Data Analyst">
 <meta property="og:type" content="website">
 <meta name="description" content="Data Analyst skilled in Excel, Power BI, SQL and Python. MSc Business Analytics, University of Galway, Ireland.">
+<script>try{var th=localStorage.theme2;if(th==="dark"||th==="light")document.documentElement.dataset.theme=th}catch(e){}</script>
 <script>try{var m=localStorage.motion;document.documentElement.classList.toggle("calm",m!=="on")}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -734,9 +735,9 @@ $('#y').textContent=new Date().getFullYear();
 
 // theme (remembered)
 const root=document.documentElement,tb=$('#theme');
-const setT=t=>{root.dataset.theme=t;const toLight=t==='dark';tb.querySelector('i').textContent=toLight?'☀':'☾';tb.querySelector('span').textContent=toLight?'Light mode':'Dark mode';tb.setAttribute('aria-label','Switch to '+(toLight?'light':'dark')+' mode');tb.title='Switch to '+(toLight?'light':'dark')+' mode';try{localStorage.theme=t}catch(e){}};
-setT((()=>{try{return localStorage.theme}catch(e){}})()||"light");
-tb.onclick=()=>setT(root.dataset.theme==='dark'?'light':'dark');
+const setT=t=>{root.dataset.theme=t;const toLight=t==='dark';tb.querySelector('i').textContent=toLight?'☀':'☾';tb.querySelector('span').textContent=toLight?'Light mode':'Dark mode';tb.setAttribute('aria-label','Switch to '+(toLight?'light':'dark')+' mode');tb.title='Switch to '+(toLight?'light':'dark')+' mode';};
+setT((()=>{try{return localStorage.theme2}catch(e){}})()||"light");   // default light; only an explicit click is saved (key theme2 ignores older auto-saved values)
+tb.onclick=()=>{const n=root.dataset.theme==='dark'?'light':'dark';setT(n);try{localStorage.theme2=n}catch(e){}};
 
 // typing line
 const words=['Excel & Power BI reporting','SQL & Python analysis','Clean data, clear decisions'];
