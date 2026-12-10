@@ -9,8 +9,8 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1020;--card:#141b34;--line:#243056;--text:#e8ecf8;--mute:#9aa6c8;--acc:#4fd1c5;--acc2:#7c8cff;--navbg:rgba(11,16,32,.85);--on:#06222a}
-[data-theme=light]{--bg:#f5f7ff;--card:#fff;--line:#dbe2f4;--text:#0f1636;--mute:#56628a;--acc:#077a75;--acc2:#3b49d8;--navbg:rgba(245,247,255,.88);--on:#fff}
+:root{--bg:#0b1020;--card:#141b34;--line:#243056;--text:#e8ecf8;--mute:#c9d1ea;--acc:#4fd1c5;--acc2:#7c8cff;--navbg:rgba(11,16,32,.85);--on:#06222a}
+[data-theme=light]{--bg:#f5f7ff;--card:#fff;--line:#dbe2f4;--text:#0f1636;--mute:#3a4570;--acc:#077a75;--acc2:#3b49d8;--navbg:rgba(245,247,255,.88);--on:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s}
@@ -271,6 +271,38 @@ html.calm .mbtn{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
 @media(max-width:1000px){.mbtn span{display:none}.mbtn{padding:0 11px}}
 #theme.mbtn{width:auto;height:40px;font-size:.82rem}
 #theme.mbtn i{color:var(--acc)}
+
+/* ---- readability pass: bigger, brighter text on calm panels ---- */
+body{font-weight:500;-webkit-font-smoothing:antialiased}
+.hero p.lead{font-size:1.3rem;line-height:1.65;color:var(--text);max-width:600px}
+.hero .type{font-size:1.15rem}
+.sub{font-size:1.15rem;color:var(--mute)}
+.card p,.card li{font-size:1.05rem;line-height:1.65;color:var(--mute)}
+.a2text p{font-size:1.12rem;line-height:1.75;max-width:680px;color:var(--text);opacity:.92}
+.heroabout .a2text p{font-size:1.08rem}
+.heroabout .a2text .it{font-size:clamp(1.25rem,1.9vw,1.55rem)}
+.card h3{font-size:1.25rem}
+.chips span{font-size:.9rem;padding:5px 12px}
+.badge{font-size:.78rem}
+.stats small{font-size:.95rem;color:var(--mute)}
+.stats b{font-size:2rem}
+.cs{font-size:1rem;gap:8px 16px}
+.note{font-size:.92rem}
+.tl h4{font-size:1.15rem}.tl p,.tl li{font-size:1.02rem}.tl small{font-size:.92rem}
+.kpi small{font-size:.8rem}
+.card a.l,summary{font-size:1rem}
+nav ul a{font-size:1rem}
+.filters button,.tabs button,.seg button{font-size:.95rem}
+.eyebrow{font-size:.9rem}
+footer{font-size:1rem}
+/* scrims: soft frosted panels behind the main text blocks */
+.hero .wrap>div:first-child,.heroabout{background:color-mix(in srgb,var(--bg) 66%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:26px;padding:clamp(26px,3vw,46px)}
+.heroabout .a2photo{margin-top:-6px}
+.card{background:color-mix(in srgb,var(--card) 93%,transparent)}
+section:not(.hero) .wrap>h2,section:not(.hero) .wrap>.sub{text-shadow:0 0 18px var(--bg),0 0 6px var(--bg),0 0 2px var(--bg)}
+.hero h1{text-shadow:0 2px 24px color-mix(in srgb,var(--bg) 80%,transparent)}
+/* calmer wallpaper so it supports the content instead of competing with it */
+#gl{opacity:.85}#net{opacity:.55}#rain{opacity:.7}
 </style>
 </head>
 <body>
@@ -670,7 +702,7 @@ if(!calm&&matchMedia('(hover:hover)').matches){
   ' float pos=s*.5+t/11.;float fl=floor(pos);float f=pos-fl;float id=mod(fl,4.);float nx=mod(fl+1.,4.);',
   ' vec2 a=sc(id,uv,asp);if(f>.72){vec2 b=sc(nx,uv,asp);a=mix(a,b,smoothstep(.72,1.,f));}',       // smooth morph into the next scene
   ' vec3 tint=mix(c1,c2,a.y);',
-  ' float k=a.x*mix(.55,1.,smoothstep(.0,.7,distance(uv,vec2(.5,.45))));',   // calmer toward the middle
+  ' float k=a.x*.8*mix(.35,1.,smoothstep(.0,.75,distance(uv,vec2(.5,.45))));',   // calmer toward the middle
   ' gl_FragColor=vec4(bg+(tint-bg)*k,1.);}'].join('\n');
   function sh(type,src){const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn('shader:',gl.getShaderInfoLog(o));return null}return o}
   const v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS);if(!v||!f)return;
