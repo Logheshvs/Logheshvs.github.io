@@ -272,14 +272,20 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
         <div class="cs"><b>Context</b><span>To be added.</span><b>Method</b><span>To be added.</span><b>Result</b><span>To be added.</span></div>
       </details>
     </article>
-    <article class="card ph reveal" data-t="analytics">
-      <span class="badge">Analytics · placeholder</span>
-      <h3>Healthcare analytics (title TBD)</h3>
-      <p>Question, method and outcome will go here.</p>
-      <div class="chips"><span>Python</span><span>Pandas</span></div>
+    <article class="card reveal" data-t="analytics">
+      <span class="badge">Machine learning · work in progress</span>
+      <h3>HealthAI Suite</h3>
+      <p>Three machine-learning models and three Hugging Face language tools built on patient data from the open MIMIC-III demo database.</p>
+      <div class="chips"><span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>Hugging Face</span><span>Colab</span></div>
       <details><summary>Case study</summary>
-        <div class="cs"><b>Context</b><span>To be added.</span><b>Method</b><span>To be added.</span><b>Result</b><span>To be added.</span></div>
+        <div class="cs">
+          <b>Context</b><span>Predict length of stay, classify disease risk and find patient subgroups, plus a chatbot, a translator and sentiment analysis.</span>
+          <b>Data</b><span>MIMIC-III Clinical Database Demo: 100 patients, 129 admissions. Open access; not stored in the repo.</span>
+          <b>Method</b><span>Patient-grouped train/test splits, leakage columns removed, fixed seeds, cross-validation with uncertainty ranges.</span>
+          <b>Status</b><span>In progress. No results published yet; this is a methodology demo, not a clinical tool.</span>
+        </div>
       </details>
+      <a class="l" href="https://github.com/Logheshvs/healthai-suite" target="_blank" rel="noopener">View on GitHub →</a>
     </article>
   </div>
 </div></section>
