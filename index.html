@@ -70,7 +70,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2))
 .marq span::before{content:"◆ ";color:var(--acc)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 /* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;transition:border-color .2s,box-shadow .2s;will-change:transform}
 .card:hover{border-color:var(--acc);box-shadow:0 14px 40px rgba(0,0,0,.18)}
 .card h3{margin-bottom:8px}
@@ -237,10 +237,23 @@ nav.sc .wrap{height:56px}
 #circuit{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.09;background-size:240px 240px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 85%);mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 85%);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%234fd1c5' stroke-width='1.4'%3E%3Cpath d='M0 40h60l20 20h50M90 0v50l30 30h60l20-20h40M0 120h40l30 30v40h50l20 20h60M240 150h-50l-20-20h-40M150 240v-40l30-30M30 240v-30l20-20'/%3E%3Cg fill='%234fd1c5'%3E%3Ccircle cx='60' cy='40' r='3'/%3E%3Ccircle cx='130' cy='60' r='3'/%3E%3Ccircle cx='180' cy='80' r='3'/%3E%3Ccircle cx='70' cy='150' r='3'/%3E%3Ccircle cx='170' cy='130' r='3'/%3E%3Ccircle cx='120' cy='210' r='3'/%3E%3C/g%3E%3C/svg%3E")}
 [data-theme=light] #circuit{opacity:.14}
 .alt{background:color-mix(in srgb,var(--text) 2.5%,transparent)}
+.soc{display:flex;gap:8px;align-items:center}
+.soc a{display:inline-flex;align-items:center;gap:8px;width:40px;height:40px;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);transition:.2s}
+.soc a:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.ico{width:20px;height:20px;flex:none;display:block}
+.btn .ico{display:inline-block;vertical-align:-4px;margin-right:6px}
+.btn.p .ico{background:#fff;border-radius:4px;padding:2px;width:22px;height:22px}
+.soc.foot{justify-content:center;margin-bottom:16px}
+.soc.foot a{width:auto;padding:0 16px;height:42px;border-radius:99px;font-size:.9rem}
+@media(max-width:1000px){nav .soc{display:none}}
+/* use the side space on wide screens */
+.wrap{max-width:1600px;padding:0 clamp(24px,5vw,96px)}
+.hero .wrap{gap:clamp(40px,5vw,96px)}
+.hero h1{font-size:clamp(2rem,3.4vw,3.3rem)}
 </style>
 </head>
 <body>
-<canvas id="net" aria-hidden="true"></canvas><div id="circuit" aria-hidden="true"></div><div id="bar"></div><div id="cur"></div><div id="spot"></div>
+<canvas id="net" aria-hidden="true"></canvas><div id="circuit" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-gmail" viewBox="0 0 24 24"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#0A66C2"/><circle cx="6.5" cy="6.8" r="1.9" fill="#fff"/><rect x="4.8" y="9.5" width="3.4" height="9.7" fill="#fff"/><path fill="#fff" d="M10.3 9.5h3.2v1.4c.5-.9 1.7-1.7 3.3-1.7 3 0 3.6 2 3.6 4.5v5.5h-3.4v-4.9c0-1.2 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v5h-3.3z"/></symbol><symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol></svg><div id="bar"></div><div id="cur"></div><div id="spot"></div>
 
 <nav><div class="wrap">
   <a href="#home" class="logo" aria-label="Loghesh Vijayakumar Santhi, Data Analyst"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
@@ -261,7 +274,7 @@ nav.sc .wrap{height:56px}
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <div class="nr"><button id="theme" aria-label="Toggle light and dark theme">☾</button><a href="#contact" class="btn g">Hire me</a></div>
+  <div class="nr"><div class="soc"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=vsloghesh23@gmail.com&su=Hello%20Loghesh" target="_blank" rel="noopener" aria-label="Email me on Gmail" title="Gmail"><svg class="ico" aria-hidden="true"><use href="#i-gmail"/></svg></a><a href="https://www.linkedin.com/in/loghesh" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg></a><a href="https://github.com/Logheshvs" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg></a></div><button id="theme" aria-label="Toggle light and dark theme">☾</button><a href="#contact" class="btn g">Hire me</a></div>
 </div></nav>
 
 <header class="hero" id="home"><div class="grid-bg"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="wrap">
@@ -504,13 +517,14 @@ nav.sc .wrap{height:56px}
   <h2>Let's <span>work together</span></h2>
   <p class="sub">Open to Data Analyst roles. The quickest way to reach me is email.</p>
   <div class="btns">
-    <a class="btn p" href="mailto:vsloghesh23@gmail.com">Email me</a>
-    <a class="btn g" href="https://www.linkedin.com/in/loghesh" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn g" href="https://github.com/Logheshvs" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn p" href="https://mail.google.com/mail/?view=cm&fs=1&to=vsloghesh23@gmail.com&su=Hello%20Loghesh" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-gmail"/></svg> Email me on Gmail</a>
+    <a class="btn g" href="mailto:vsloghesh23@gmail.com">✉ Outlook / mail app</a>
+    <a class="btn g" href="https://www.linkedin.com/in/loghesh" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg> LinkedIn</a>
+    <a class="btn g" href="https://github.com/Logheshvs" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg> GitHub</a>
   </div>
 </div></section>
 
-<footer>© <span id="y"></span> Loghesh Vijayakumar Santhi</footer>
+<footer><div class="soc foot"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=vsloghesh23@gmail.com&su=Hello%20Loghesh" target="_blank" rel="noopener" aria-label="Email me on Gmail"><svg class="ico" aria-hidden="true"><use href="#i-gmail"/></svg><span>Gmail</span></a><a href="https://www.linkedin.com/in/loghesh" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg><span>LinkedIn</span></a><a href="https://github.com/Logheshvs" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg><span>GitHub</span></a></div>© <span id="y"></span> Loghesh Vijayakumar Santhi</footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
