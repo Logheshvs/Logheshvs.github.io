@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loghesh Vijayakumar Santhi | Data Analyst</title>
-<meta name="description" content="Data Analyst skilled in Excel, Power BI, SQL and Python. MSc Business Analytics, University of Galway.">
+<meta name="description" content="Data Analyst skilled in Excel, Power BI, SQL and Python. MSc Business Analytics, University of Galway, Ireland.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -188,6 +188,31 @@ nav.sc .wrap{height:56px}
 #cur.on{opacity:.85}
 #cur.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:color-mix(in srgb,var(--acc) 14%,transparent)}
 @media(hover:none){#cur{display:none}}
+.thumb{display:block;background:#fff;border-radius:16px;padding:8px;margin-bottom:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .thumb img{transform:scale(1.06)}
+.dash{display:block;padding:26px}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button,.seg button{font:inherit;font-size:.88rem;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;transition:.2s}
+.tabs button:hover,.seg button:hover{color:var(--text);border-color:var(--acc)}
+.tabs button.on{background:linear-gradient(120deg,var(--acc),var(--acc2));color:var(--on);border-color:transparent;font-weight:700}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
+.seg button{border:0;padding:6px 14px}
+.seg button.on{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:color-mix(in srgb,var(--text) 4%,transparent);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi small{display:block;color:var(--mute);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.kpi b{display:block;font-size:1.4rem;color:var(--text);margin-top:4px}
+.dl{font-size:.75rem;font-weight:700}.dl.good{color:#3ddc97}.dl.bad{color:#ff7a7a}
+.cwrap{position:relative;height:300px}
+#svg{width:100%;height:100%;display:block;overflow:visible}
+.tip{position:absolute;transform:translate(-50%,-100%);background:var(--bg);border:1px solid var(--acc);border-radius:10px;padding:6px 12px;font-size:.82rem;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.tip b{display:block;color:var(--acc);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.area{animation:fadeIn 1.2s both}.dot{opacity:0;animation:fadeIn .4s forwards}
+.bar{transform:scaleY(0);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes rise{to{transform:scaleY(1)}}
+.cwrap:hover .dot{r:4.6}
 </style>
 </head>
 <body>
@@ -234,7 +259,7 @@ nav.sc .wrap{height:56px}
   </div>
   <div id="about" class="heroabout"><div class="a2photo reveal">
     <img src="photo.png" alt="Loghesh Vijayakumar Santhi" loading="lazy">
-    <span class="loc">🎓 MSc · University of Galway</span>
+    <span class="loc">🎓 MSc · University of Galway, Ireland</span>
   </div>
   <div class="a2text reveal">
     <div class="eyebrow">ABOUT ME</div>
@@ -322,15 +347,20 @@ nav.sc .wrap{height:56px}
 
 <section id="demo"><div class="wrap">
   <h2>Interactive <span>dashboard demo</span></h2>
-  <p class="sub">A small taste of how I present numbers. Pick a metric, hover the bars.</p>
-  <div class="card dash reveal">
-    <div class="side" id="metrics"></div>
-    <div>
-      <div class="kpis"><div><b id="k1">–</b><small id="k1l">Latest month</small></div><div><b id="k2">–</b><small>Change vs first month</small></div><div><b id="k3">–</b><small>Average</small></div></div>
-      <div class="chart" id="chart"></div>
-      <div class="axis" id="axis"></div>
-      <p class="note">Illustrative sample data, not from a real project.</p>
+  <p class="sub">A small taste of how I present numbers. Pick a metric, switch the view, hover the chart.</p>
+  <div class="card dash reveal" id="dash">
+    <div class="dtop">
+      <div class="tabs" id="metrics" role="tablist"></div>
+      <div class="seg" id="mode"><button class="on" data-m="line">Line</button><button data-m="bars">Bars</button></div>
     </div>
+    <div class="kpis">
+      <div class="kpi"><small>Latest (Dec)</small><b id="k1">–</b></div>
+      <div class="kpi"><small>Change vs Jan</small><b id="k2">–</b><span class="dl" id="k2p"></span></div>
+      <div class="kpi"><small>12-month average</small><b id="k3">–</b></div>
+      <div class="kpi"><small>Peak month</small><b id="k4">–</b></div>
+    </div>
+    <div class="cwrap" id="cwrap"><svg id="svg" viewBox="0 0 700 280" preserveAspectRatio="none" role="img" aria-label="Sample metric chart"></svg><div class="tip" id="tip"></div></div>
+    <p class="note">Illustrative sample data, not from a real project.</p>
   </div>
 </div></section>
 
@@ -340,7 +370,7 @@ nav.sc .wrap{height:56px}
   <div class="tl reveal">
     <div><small>Apr 2024 – Jul 2026</small><h4>Caregiver, Dovida Ireland</h4><p>In-home care services</p>
       <ul><li>Delivered 10–15 scheduled visits a day, assigned through the IQ timecard app.</li><li>Followed care plans for 70+ regular clients and logged every visit before leaving.</li><li>Clocked every visit and escalated concerns the same day under company reporting procedures.</li></ul></div>
-    <div><small>Sep 2023 – Sep 2024</small><h4>MSc Business Analytics</h4><p>University of Galway</p></div>
+    <div><small>Sep 2023 – Sep 2024</small><h4>MSc Business Analytics</h4><p>University of Galway, Ireland</p></div>
     <div><small>Jan 2023 – Apr 2023</small><h4>Research Intern, Nehru Arts and Science College</h4><p>AI technique for sugarcane leaf disease identification, built in Python with TensorFlow and Keras.</p></div>
     <div><small>Aug 2020 – Aug 2023</small><h4>BSc Economics &amp; Analytics</h4><p>Christ (Deemed to be University), Pune</p></div>
   </div>
@@ -351,43 +381,49 @@ nav.sc .wrap{height:56px}
   <p class="sub">Every item below can be checked. Online credentials link to their issuer, and the letters are shown with personal identifiers blacked out.</p>
   <div class="grid">
     <article class="card reveal">
-      <img class="certimg" src="cert-michigan-ml.jpeg" alt="Applied Machine Learning in Python certificate, University of Michigan via Coursera" loading="lazy">
+      <a class="thumb" href="https://coursera.org/verify/NUPYP9JPKWF7" target="_blank" rel="noopener"><img src="cert-michigan-ml.jpeg" alt="Applied Machine Learning in Python certificate" loading="lazy"></a>
       <span class="badge">Course certificate · Apr 2022</span>
       <h3>Applied Machine Learning in Python</h3>
       <p>University of Michigan, offered through Coursera.</p>
       <a class="l" href="https://coursera.org/verify/NUPYP9JPKWF7" target="_blank" rel="noopener">Verify on Coursera →</a>
     </article>
     <article class="card reveal">
+      <a class="thumb" href="https://www.credly.com/go/sATXUagw" target="_blank" rel="noopener"><img src="certs/aws-cloud-foundations.jpg" alt="AWS Academy Cloud Foundations badge" loading="lazy"></a>
       <span class="badge">Digital badge · Aug 2021</span>
       <h3>AWS Academy Cloud Foundations</h3>
       <p>AWS Academy Graduate, 20-hour course.</p>
       <a class="l" href="https://www.credly.com/go/sATXUagw" target="_blank" rel="noopener">Verify on Credly →</a>
     </article>
     <article class="card reveal">
+      <a class="thumb" href="certs/powerbi-certificate.jpg" target="_blank" rel="noopener"><img src="certs/powerbi-certificate.jpg" alt="Power BI certificate" loading="lazy"></a>
       <span class="badge">Certificate · Oct 2022</span>
       <h3>Analyzing &amp; Visualizing Data using Power BI</h3>
       <p>Data Science Lab, Pune.</p>
       <a class="l" href="certs/powerbi-certificate.jpg" target="_blank" rel="noopener">View certificate →</a>
     </article>
     <article class="card reveal">
+      <a class="thumb" href="https://doi.org/10.1109/TQCEBT59414.2024.10545124" target="_blank" rel="noopener"><img src="certs/ieee-paper.jpg" alt="First page of the IEEE paper" loading="lazy"></a>
       <span class="badge">Publication · 2024</span>
       <h3>Sugarcane Leaf Disease Classification Using CNN</h3>
       <p>Co-authored, 2nd IEEE TQCEBT conference.</p>
       <a class="l" href="https://doi.org/10.1109/TQCEBT59414.2024.10545124" target="_blank" rel="noopener">Open the paper (DOI) →</a>
     </article>
     <article class="card reveal">
+      <a class="thumb" href="certs/xoriant-completion.jpg" target="_blank" rel="noopener"><img src="certs/xoriant-completion.jpg" alt="Xoriant project completion letter" loading="lazy"></a>
       <span class="badge">Project completion · Feb 2023</span>
       <h3>Data Analytics on Open Source</h3>
       <p>Completion letter from Xoriant Solutions Pvt. Ltd.</p>
       <a class="l" href="certs/xoriant-completion.jpg" target="_blank" rel="noopener">View letter →</a>
     </article>
     <article class="card reveal">
+      <a class="thumb" href="certs/nehru-internship.jpg" target="_blank" rel="noopener"><img src="certs/nehru-internship.jpg" alt="Nehru Arts and Science College internship certificate" loading="lazy"></a>
       <span class="badge">Internship completion · Apr 2023</span>
       <h3>AI technique for Sugarcane Leaf Disease Identification</h3>
       <p>Certificate from Nehru Arts and Science College, Coimbatore.</p>
       <a class="l" href="certs/nehru-internship.jpg" target="_blank" rel="noopener">View letter →</a>
     </article>
     <article class="card reveal">
+      <a class="thumb" href="certs/dovida-employment.jpg" target="_blank" rel="noopener"><img src="certs/dovida-employment.jpg" alt="Dovida employment confirmation letter" loading="lazy"></a>
       <span class="badge">Employment confirmation · Aug 2026</span>
       <h3>Caregiver, Dovida Ireland</h3>
       <p>Employed April 2024 to July 2026. Written confirmation from the Operations Manager.</p>
@@ -461,11 +497,11 @@ if(!calm)$$('.card:not(.dash)').forEach(k=>{
   k.addEventListener('mouseleave',()=>k.style.transform='')});
 
 // cool pass: card glow, stagger, cursor ring, magnetic buttons, nav state
-$('.card').forEach(k=>k.addEventListener('mousemove',e=>{const r=k.getBoundingClientRect();k.style.setProperty('--mx',(e.clientX-r.left)+'px');k.style.setProperty('--my',(e.clientY-r.top)+'px')}));
-$('.grid').forEach(g=>[...g.children].forEach((c,i)=>{if(c.classList.contains('reveal'))c.style.transitionDelay=(i%4)*90+'ms'}));
-$('.reveal').forEach(el=>el.addEventListener('transitionend',e=>{if(e.propertyName==='opacity'){el.style.transitionDelay='';el.classList.add('done')}}));
+$$('.card').forEach(k=>k.addEventListener('mousemove',e=>{const r=k.getBoundingClientRect();k.style.setProperty('--mx',(e.clientX-r.left)+'px');k.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+$$('.grid').forEach(g=>[...g.children].forEach((c,i)=>{if(c.classList.contains('reveal'))c.style.transitionDelay=(i%4)*90+'ms'}));
+$$('.reveal').forEach(el=>el.addEventListener('transitionend',e=>{if(e.propertyName==='opacity'){el.style.transitionDelay='';el.classList.add('done')}}));
 const nv=$('nav');addEventListener('scroll',()=>nv.classList.toggle('sc',scrollY>20),{passive:true});
-const links=$('nav ul a'),secs=links.map(a=>$(a.getAttribute('href'))).filter(Boolean);
+const links=$$('nav ul a'),secs=links.map(a=>$(a.getAttribute('href'))).filter(Boolean);
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(x=>so.observe(x));
 if(!calm&&matchMedia('(hover:hover)').matches){
@@ -473,7 +509,7 @@ if(!calm&&matchMedia('(hover:hover)').matches){
   addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.add('on')});
   (function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;cur.style.transform='translate('+x+'px,'+y+'px)';requestAnimationFrame(loop)})();
   document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,summary')));
-  $('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)'});b.addEventListener('mouseleave',()=>b.style.transform='')});
+  $$('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)'});b.addEventListener('mouseleave',()=>b.style.transform='')});
 }
 // project filters
 $('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -481,20 +517,52 @@ $('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   $$('#plist .card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.t!==b.dataset.f))};
 
 // dashboard demo (sample data)
-const M=['Jan','Feb','Mar','Apr','May','Jun','Jul'];
-const D={'Monthly sales':[42,48,45,61,58,73,80],'Delivery delay %':[18,16,17,12,13,9,8],'Customer satisfaction':[71,72,75,74,79,82,85]};
-const ms=$('#metrics'),ch=$('#chart');
-$('#axis').innerHTML=M.map(m=>`<span>${m}</span>`).join('');
-function show(name){
-  $$('#metrics button').forEach(b=>b.classList.toggle('on',b.textContent===name));
-  const d=D[name],mx=Math.max(...d);
-  ch.innerHTML=d.map((v,i)=>`<div><em>${v}</em><i data-h="${v/mx*100}"></i></div>`).join('');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#chart i').forEach(i=>i.style.height=i.dataset.h+'%')));
-  const ch0=((d.at(-1)-d[0])/d[0]*100);
-  $('#k1').textContent=d.at(-1);$('#k2').textContent=(ch0>0?'+':'')+ch0.toFixed(0)+'%';
-  $('#k3').textContent=(d.reduce((a,b)=>a+b)/d.length).toFixed(1)}
-Object.keys(D).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);ms.append(b)});
-show('Monthly sales');
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DM={
+ 'Monthly sales':{d:[42,46,45,52,49,58,61,57,66,72,70,80],u:'k units',up:true,dec:0},
+ 'Delivery delay':{d:[18,17,18,16,15,14,13,13,11,10,9,8],u:'%',up:false,dec:0},
+ 'Customer satisfaction':{d:[71,72,74,73,76,78,77,80,82,83,85,86],u:'/100',up:true,dec:0}};
+const svg=$('#svg'),tip=$('#tip'),W=700,H=280,P={l:38,r:14,t:18,b:30};
+let cur='Monthly sales',mode='line',data=[];
+const sx=i=>P.l+i*(W-P.l-P.r)/11, NS='http://www.w3.org/2000/svg';
+function curve(pts){let p='M'+pts[0][0]+','+pts[0][1];for(let i=0;i<pts.length-1;i++){const a=pts[i-1]||pts[i],b=pts[i],c=pts[i+1],d=pts[i+2]||c;
+  p+=' C'+(b[0]+(c[0]-a[0])/6)+','+(b[1]+(c[1]-a[1])/6)+' '+(c[0]-(d[0]-b[0])/6)+','+(c[1]-(d[1]-b[1])/6)+' '+c[0]+','+c[1]}return p}
+function countTo(el,to,fmt){const st=performance.now();(function f(n){const p=calm?1:Math.min((n-st)/900,1),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(f)})(st)}
+function draw(){
+  const m=DM[cur];data=m.d;const lo=Math.min(...data),hi=Math.max(...data),pad=(hi-lo)*.18||1,mn=lo-pad,mx=hi+pad;
+  const sy=v=>P.t+(1-(v-mn)/(mx-mn))*(H-P.t-P.b);
+  let h='<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".45"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--acc2)"/></linearGradient></defs>';
+  for(let g=0;g<4;g++){const v=mn+(mx-mn)*g/3,y=sy(v);h+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-dasharray="3 5"/><text x="'+(P.l-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+Math.round(v)+'</text>'}
+  MO.forEach((t,i)=>{h+='<text x="'+sx(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+t+'</text>'});
+  const pts=data.map((v,i)=>[sx(i),sy(v)]);
+  if(mode==='line'){
+    const d=curve(pts);
+    h+='<path class="area" d="'+d+' L'+sx(11)+','+(H-P.b)+' L'+sx(0)+','+(H-P.b)+' Z" fill="url(#ag)"/><path id="ln" d="'+d+'" fill="none" stroke="url(#lg2)" stroke-width="3.2" stroke-linecap="round"/>';
+    pts.forEach((p,i)=>{h+='<circle class="dot" cx="'+p[0]+'" cy="'+p[1]+'" r="3.6" fill="var(--card)" stroke="var(--acc)" stroke-width="2" style="animation-delay:'+(.5+i*.06)+'s"/>'});
+  }else{
+    const bw=(W-P.l-P.r)/12*.55;
+    data.forEach((v,i)=>{const y=sy(v);h+='<rect class="bar" x="'+(sx(i)-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+(H-P.b-y)+'" rx="5" fill="url(#lg2)" style="animation-delay:'+(i*.05)+'s;transform-origin:'+sx(i)+'px '+(H-P.b)+'px"/>'});
+  }
+  h+='<line id="cl" y1="'+P.t+'" y2="'+(H-P.b)+'" stroke="var(--acc)" stroke-opacity=".5" stroke-dasharray="4 4" opacity="0"/><circle id="hd" r="6" fill="var(--acc)" stroke="var(--bg)" stroke-width="3" opacity="0"/>';
+  svg.innerHTML=h;svg._sy=sy;
+  const ln=$('#ln');if(ln&&!calm){const L=ln.getTotalLength();ln.style.strokeDasharray=L;ln.style.strokeDashoffset=L;ln.getBoundingClientRect();ln.style.transition='stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)';ln.style.strokeDashoffset=0}
+  const first=data[0],last=data[11],ch=(last-first)/first*100,good=m.up?ch>=0:ch<=0,pk=data.indexOf(m.up?hi:lo);
+  countTo($('#k1'),last,v=>Math.round(v)+' '+m.u);
+  countTo($('#k2'),Math.abs(ch),v=>(ch>=0?'+':'−')+v.toFixed(0)+'%');
+  const pl=$('#k2p');pl.textContent=good?'▲ improving':'▼ worsening';pl.className='dl '+(good?'good':'bad');
+  countTo($('#k3'),data.reduce((a,b)=>a+b)/12,v=>v.toFixed(1)+' '+m.u);
+  $('#k4').textContent=MO[pk]+' · '+data[pk]+' '+m.u;
+}
+svg.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;
+  let i=Math.round((x-P.l)/((W-P.l-P.r)/11));i=Math.max(0,Math.min(11,i));
+  const X=sx(i),Y=svg._sy(data[i]);
+  const cl=$('#cl'),hd=$('#hd');cl.setAttribute('x1',X);cl.setAttribute('x2',X);cl.setAttribute('opacity',1);hd.setAttribute('cx',X);hd.setAttribute('cy',Y);hd.setAttribute('opacity',1);
+  tip.innerHTML='<b>'+MO[i]+'</b>'+data[i]+' '+DM[cur].u;tip.style.opacity=1;
+  tip.style.left=Math.min(Math.max(X/W*r.width,50),r.width-50)+'px';tip.style.top=(Y/H*r.height-14)+'px'});
+svg.addEventListener('mouseleave',()=>{tip.style.opacity=0;const cl=$('#cl'),hd=$('#hd');if(cl){cl.setAttribute('opacity',0);hd.setAttribute('opacity',0)}});
+Object.keys(DM).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{cur=k;$$('#metrics button').forEach(x=>x.classList.toggle('on',x===b));draw()};if(k===cur)b.classList.add('on');$('#metrics').append(b)});
+$('#mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$$('#mode button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+draw();
 </script>
 </body>
 </html>
