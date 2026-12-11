@@ -403,6 +403,36 @@ html.calm .gb i,html.calm .brow .tr i{transition:none}
 @media(max-width:560px){.heroabout .loc{left:0;right:auto;max-width:100%;white-space:normal}}
 #mtip{position:relative;z-index:30;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 48px 10px 16px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:var(--on);font-size:.95rem;text-align:center}#mtip[hidden]{display:none}#mtip button{font:inherit;font-weight:700;cursor:pointer;border-radius:99px;border:2px solid currentColor;background:transparent;color:inherit;padding:4px 14px}#mtip #mx{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;font-size:1.4rem;line-height:1;padding:2px 10px}#mtip button:focus-visible{outline:2px solid var(--on);outline-offset:2px}#menu{background:linear-gradient(120deg,var(--acc),var(--acc2));color:var(--on);border-color:transparent;font-weight:700;font-size:.9rem}#menu i{color:inherit;font-size:1.05rem}#menu span{display:inline!important}#menu:hover{filter:brightness(1.08)}
 #mhint{position:absolute;top:calc(100% + 10px);right:clamp(24px,5vw,96px);z-index:40;background:var(--text);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:.92rem;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:230px}#mhint[hidden]{display:none}#mhint::before{content:"";position:absolute;top:-6px;left:var(--ax,40px);width:12px;height:12px;background:inherit;transform:rotate(45deg)}
+/* claude certifications bar */
+.ccbar{position:relative;z-index:2;padding:26px 0 6px}
+.cchead{width:100%;display:flex;align-items:center;gap:18px;text-align:left;cursor:pointer;font:inherit;color:var(--text);padding:16px 22px;border-radius:20px;border:1px solid color-mix(in srgb,#D97757 55%,var(--line));background:linear-gradient(110deg,color-mix(in srgb,#D97757 16%,var(--card)),color-mix(in srgb,var(--acc) 10%,var(--card)));box-shadow:0 10px 34px rgba(0,0,0,.16);transition:transform .25s,box-shadow .25s}
+.cchead:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(217,119,87,.28)}
+.cchead:focus-visible{outline:2px solid #D97757;outline-offset:3px}
+.ccicon{flex:none;width:54px;height:54px;border-radius:16px;background:#fff;display:grid;place-items:center;border:1px solid var(--line)}.ccicon img{width:30px;height:30px}
+.cctxt{flex:1;min-width:0}.cctxt b{display:block;font-size:1.2rem;color:var(--text)}.cctxt small{display:block;margin-top:3px;color:var(--mute);font-size:.95rem}
+.cctxt em{font-style:normal;font-size:.8rem;font-weight:800;margin-left:8px;padding:2px 10px;border-radius:99px;background:#D97757;color:#fff;vertical-align:2px}
+.ccgo{flex:none;font-weight:700;color:var(--text);display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.ccgo i{font-style:normal;transition:transform .3s}.cchead[aria-expanded=true] .ccgo i{transform:rotate(180deg)}
+.ccgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px;padding:16px 0 4px;animation:ccin .45s ease both}
+@keyframes ccin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+html.calm .ccgrid{animation:none}
+.cccard{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--text);transition:transform .25s,border-color .25s,box-shadow .25s}
+.cccard:hover{transform:translateY(-3px);border-color:#D97757;box-shadow:0 12px 28px rgba(217,119,87,.25)}
+.cccard .plate{flex:none;width:52px;height:52px;border-radius:14px;box-shadow:none}.cccard .plate img{width:28px;height:28px}
+.cct{flex:1;min-width:0}.cct b{display:block;font-size:1rem;line-height:1.25}.cct small{color:var(--mute);font-size:.85rem}
+.ccv{flex:none;font-weight:700;font-size:.85rem;color:#b4502f}
+html[data-theme=dark] .ccv{color:#f0a283}
+@media(max-width:640px){.cchead{padding:14px;gap:12px}.ccicon{width:44px;height:44px}.cctxt b{font-size:1.05rem}.cctxt small{font-size:.85rem}.ccgo #cclabel{display:none}.ccgo{padding:8px 12px}}
+/* AI skills card */
+.card.sk.ai{grid-column:1/-1;border-color:color-mix(in srgb,#D97757 55%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,#D97757 10%,var(--card)),var(--card) 60%)}
+.card.sk.ai h3 i{background:#fff;border:1px solid var(--line)}
+.newb{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:#D97757;color:#fff}
+.aiint{color:var(--mute);margin:-6px 0 20px;max-width:900px}
+.card.sk.ai .tools{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.aigo{display:inline-block;margin-top:22px;font-weight:700;color:var(--acc)}.aigo:hover{text-decoration:underline}
+.sk-grid{grid-template-columns:repeat(6,1fr)}.sk-grid>.card{grid-column:span 2}.sk-grid>.card.ai{grid-column:1/-1}.sk-grid>.card:nth-child(5),.sk-grid>.card:nth-child(6){grid-column:span 3}
+@media(max-width:1000px){.sk-grid>.card,.sk-grid>.card:nth-child(5),.sk-grid>.card:nth-child(6){grid-column:span 3}.sk-grid>.card:nth-child(4){grid-column:1/-1}}
+@media(max-width:640px){.sk-grid>.card,.sk-grid>.card:nth-child(n){grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -439,6 +469,7 @@ html.calm .gb i,html.calm .brow .tr i{transition:none}
     <div class="type" id="type"></div>
     <div class="btns" style="margin-top:26px">
       <a href="#projects" class="btn p">See my projects</a>
+      <a href="resume.pdf" class="btn p" target="_blank" rel="noopener">📄 Resume</a>
       <a href="#contact" class="btn g">Get in touch →</a>
     </div>
     <div class="stats">
@@ -465,40 +496,54 @@ html.calm .gb i,html.calm .brow .tr i{transition:none}
 </div>
 </div></header>
 
+<aside id="claude" class="ccbar"><div class="wrap">
+  <button class="cchead" id="cctoggle" type="button" aria-expanded="false" aria-controls="ccpanel">
+    <span class="ccicon"><img src="logos/claude.svg" alt=""></span>
+    <span class="cctxt"><b>Claude Certifications <em>6</em></b><small>Verified completion badges from Claude Academy (Anthropic). Tap to view and verify each one.</small></span>
+    <span class="ccgo"><span id="cclabel">View</span> <i aria-hidden="true">▾</i></span>
+  </button>
+  <div id="ccpanel" hidden><div class="ccgrid">
+    <a class="cccard" href="https://academy.claude.com/verify/c8fca41fbaa0d2ae40a146e1c3e43495" target="_blank" rel="noopener"><span class="plate"><img src="logos/api.svg" alt=""></span><span class="cct"><b>Building with the Claude API</b><small>Claude Academy · Issued Nov 8, 2026</small></span><span class="ccv">Verify ↗</span></a>
+    <a class="cccard" href="https://academy.claude.com/verify/f21cbda45bad39d584771d3c48ab0fe2" target="_blank" rel="noopener"><span class="plate"><img src="logos/mcp.svg" alt=""></span><span class="cct"><b>Introduction to Model Context Protocol</b><small>Claude Academy · Issued Nov 5, 2026</small></span><span class="ccv">Verify ↗</span></a>
+    <a class="cccard" href="https://academy.claude.com/verify/fab2e2a62c427b16355c68507f4c1928" target="_blank" rel="noopener"><span class="plate"><img src="logos/cli.svg" alt=""></span><span class="cct"><b>Claude Code 101</b><small>Claude Academy · Issued Nov 5, 2026</small></span><span class="ccv">Verify ↗</span></a>
+    <a class="cccard" href="https://academy.claude.com/verify/7643f70638f17d5147f1915c9c15d067" target="_blank" rel="noopener"><span class="plate"><img src="logos/platform.svg" alt=""></span><span class="cct"><b>Claude Platform 101</b><small>Claude Academy · Issued Nov 4, 2026</small></span><span class="ccv">Verify ↗</span></a>
+    <a class="cccard" href="https://academy.claude.com/verify/6540b02592adbfc6e2c2e5e3591f9d97" target="_blank" rel="noopener"><span class="plate"><img src="logos/fluency.svg" alt=""></span><span class="cct"><b>AI Fluency: Framework and foundations</b><small>Claude Academy · Issued Nov 4, 2026</small></span><span class="ccv">Verify ↗</span></a>
+    <a class="cccard" href="https://academy.claude.com/verify/2401e0799b1ff5422f9684245784cc03" target="_blank" rel="noopener"><span class="plate"><img src="logos/claude.svg" alt=""></span><span class="cct"><b>Claude 101</b><small>Claude Academy · Issued Nov 4, 2026</small></span><span class="ccv">Verify ↗</span></a>
+  </div></div>
+</div></aside>
+
 <div class="marq" aria-hidden="true"><div>
-  <span>EXCEL</span><span>POWER BI</span><span>SQL</span><span>PYTHON</span><span>PANDAS</span><span>TABLEAU</span><span>R</span><span>TENSORFLOW</span><span>JIRA</span><span>AGILE</span>
-  <span>EXCEL</span><span>POWER BI</span><span>SQL</span><span>PYTHON</span><span>PANDAS</span><span>TABLEAU</span><span>R</span><span>TENSORFLOW</span><span>JIRA</span><span>AGILE</span>
+  <span>EXCEL</span><span>POWER BI</span><span>SQL</span><span>PYTHON</span><span>PANDAS</span><span>TABLEAU</span><span>R</span><span>TENSORFLOW</span><span>CLAUDE</span><span>MCP</span><span>AWS</span><span>JIRA</span><span>AGILE</span>
+  <span>EXCEL</span><span>POWER BI</span><span>SQL</span><span>PYTHON</span><span>PANDAS</span><span>TABLEAU</span><span>R</span><span>TENSORFLOW</span><span>CLAUDE</span><span>MCP</span><span>AWS</span><span>JIRA</span><span>AGILE</span>
 </div></div>
 
 
 
 <section id="skills" class="skills"><div class="wrap">
   <h2>Skills &amp; <span>tools</span></h2>
-  <p class="sub">The tools I reach for, grouped by what I use them for.</p>
+  <p class="sub">Analytics, machine learning, cloud and AI tools, grouped by what I use them for.</p>
   <div class="sk-grid">
+    <div class="card sk ai reveal"><h3><i><img src="logos/claude.svg" alt="" width="22" height="22"></i> AI &amp; Claude <span class="newb">Certified</span></h3>
+      <p class="aiint">I use Claude as a daily working tool for analysis, coding and documentation. This portfolio, its dashboard and its docs were built with Claude Code under my direction. I hold six Claude Academy completion badges.</p>
+      <div class="tools">
+        <div class="tool" style="--c:#D97757"><span class="plate"><img src="logos/claude.svg" alt="" loading="lazy"></span><b>Claude</b></div><div class="tool" style="--c:#D97757"><span class="plate"><img src="logos/cli.svg" alt="" loading="lazy"></span><b>Claude Code</b></div><div class="tool" style="--c:#D97757"><span class="plate"><img src="logos/api.svg" alt="" loading="lazy"></span><b>Claude API</b></div><div class="tool" style="--c:#D97757"><span class="plate"><img src="logos/mcp.svg" alt="" loading="lazy"></span><b>MCP</b></div><div class="tool" style="--c:#D97757"><span class="plate"><img src="logos/platform.svg" alt="" loading="lazy"></span><b>Claude Platform</b></div><div class="tool" style="--c:#D97757"><span class="plate"><img src="logos/fluency.svg" alt="" loading="lazy"></span><b>AI Fluency</b></div>
+      </div>
+      <a class="aigo" href="#claude" id="aigo">See all 6 Claude certifications ↑</a>
+    </div>
     <div class="card sk reveal"><h3><i>📊</i> BI &amp; Analysis</h3><div class="tools">
-      <div class="tool" style="--c:#217346"><span class="plate"><img src="logos/excel.svg" alt="" loading="lazy"></span><b>Excel</b></div>
-      <div class="tool" style="--c:#f2c811"><span class="plate"><img src="logos/powerbi.svg" alt="" loading="lazy"></span><b>Power BI</b></div>
-      <div class="tool" style="--c:#e97627"><span class="plate"><img src="logos/tableau.svg" alt="" loading="lazy"></span><b>Tableau</b></div>
+      <div class="tool" style="--c:#217346"><span class="plate"><img src="logos/excel.svg" alt="" loading="lazy"></span><b>Excel</b></div><div class="tool" style="--c:#f2c811"><span class="plate"><img src="logos/powerbi.svg" alt="" loading="lazy"></span><b>Power BI</b></div><div class="tool" style="--c:#e97627"><span class="plate"><img src="logos/tableau.svg" alt="" loading="lazy"></span><b>Tableau</b></div>
     </div></div>
     <div class="card sk reveal"><h3><i>🐍</i> Languages</h3><div class="tools">
-      <div class="tool" style="--c:#0b8f89"><span class="plate"><img src="logos/sql.svg" alt="" loading="lazy"></span><b>SQL</b></div>
-      <div class="tool" style="--c:#3776ab"><span class="plate"><img src="logos/python.svg" alt="" loading="lazy"></span><b>Python</b></div>
-      <div class="tool" style="--c:#150458"><span class="plate"><img src="logos/pandas.svg" alt="" loading="lazy"></span><b>Pandas</b></div>
-      <div class="tool" style="--c:#276dc3"><span class="plate"><img src="logos/r.svg" alt="" loading="lazy"></span><b>R</b></div>
+      <div class="tool" style="--c:#0b8f89"><span class="plate"><img src="logos/sql.svg" alt="" loading="lazy"></span><b>SQL</b></div><div class="tool" style="--c:#3776ab"><span class="plate"><img src="logos/python.svg" alt="" loading="lazy"></span><b>Python</b></div><div class="tool" style="--c:#276dc3"><span class="plate"><img src="logos/r.svg" alt="" loading="lazy"></span><b>R</b></div>
     </div></div>
-    <div class="card sk reveal"><h3><i>🧠</i> Machine learning</h3><div class="tools">
-      <div class="tool" style="--c:#ff6f00"><span class="plate"><img src="logos/tensorflow.svg" alt="" loading="lazy"></span><b>TensorFlow</b></div>
-      <div class="tool" style="--c:#d00000"><span class="plate"><img src="logos/keras.svg" alt="" loading="lazy"></span><b>Keras</b></div>
-      <div class="tool" style="--c:#f37626"><span class="plate"><img src="logos/jupyter.svg" alt="" loading="lazy"></span><b>Jupyter</b></div>
+    <div class="card sk reveal"><h3><i>🧠</i> ML libraries &amp; frameworks</h3><div class="tools">
+      <div class="tool" style="--c:#150458"><span class="plate"><img src="logos/pandas.svg" alt="" loading="lazy"></span><b>Pandas</b></div><div class="tool" style="--c:#f7931e"><span class="plate"><img src="logos/scikitlearn.svg" alt="" loading="lazy"></span><b>scikit-learn</b></div><div class="tool" style="--c:#ff6f00"><span class="plate"><img src="logos/tensorflow.svg" alt="" loading="lazy"></span><b>TensorFlow</b></div><div class="tool" style="--c:#d00000"><span class="plate"><img src="logos/keras.svg" alt="" loading="lazy"></span><b>Keras</b></div><div class="tool" style="--c:#ffd21e"><span class="plate"><img src="logos/huggingface.svg" alt="" loading="lazy"></span><b>Hugging Face</b></div>
+    </div></div>
+    <div class="card sk reveal"><h3><i>☁️</i> Cloud &amp; notebooks</h3><div class="tools">
+      <div class="tool" style="--c:#ff9900"><span class="plate"><img src="logos/aws.svg" alt="" loading="lazy"></span><b>AWS</b></div><div class="tool" style="--c:#f9ab00"><span class="plate"><img src="logos/colab.svg" alt="" loading="lazy"></span><b>Google Colab</b></div><div class="tool" style="--c:#f37626"><span class="plate"><img src="logos/jupyter.svg" alt="" loading="lazy"></span><b>Jupyter</b></div><div class="tool" style="--c:#24292f"><span class="plate"><img src="logos/github.svg" alt="" loading="lazy"></span><b>GitHub</b></div>
     </div></div>
     <div class="card sk reveal"><h3><i>🧭</i> Business analysis</h3><div class="tools">
-      <div class="tool" style="--c:#0b8f89"><span class="plate"><img src="logos/requirements.svg" alt="" loading="lazy"></span><b>Requirements</b></div>
-      <div class="tool" style="--c:#0b8f89"><span class="plate"><img src="logos/stories.svg" alt="" loading="lazy"></span><b>User stories</b></div>
-      <div class="tool" style="--c:#0b8f89"><span class="plate"><img src="logos/process.svg" alt="" loading="lazy"></span><b>Process mapping</b></div>
-      <div class="tool" style="--c:#0052cc"><span class="plate"><img src="logos/jira.svg" alt="" loading="lazy"></span><b>Jira</b></div>
-      <div class="tool" style="--c:#1868db"><span class="plate"><img src="logos/confluence.svg" alt="" loading="lazy"></span><b>Confluence</b></div>
-      <div class="tool" style="--c:#0b8f89"><span class="plate"><img src="logos/agile.svg" alt="" loading="lazy"></span><b>Agile / Scrum</b></div>
+      <div class="tool" style="--c:#0b8f89"><span class="plate"><img src="logos/requirements.svg" alt="" loading="lazy"></span><b>Requirements</b></div><div class="tool" style="--c:#0b8f89"><span class="plate"><img src="logos/stories.svg" alt="" loading="lazy"></span><b>User stories</b></div><div class="tool" style="--c:#0b8f89"><span class="plate"><img src="logos/process.svg" alt="" loading="lazy"></span><b>Process mapping</b></div><div class="tool" style="--c:#0052cc"><span class="plate"><img src="logos/jira.svg" alt="" loading="lazy"></span><b>Jira</b></div><div class="tool" style="--c:#1868db"><span class="plate"><img src="logos/confluence.svg" alt="" loading="lazy"></span><b>Confluence</b></div><div class="tool" style="--c:#0b8f89"><span class="plate"><img src="logos/agile.svg" alt="" loading="lazy"></span><b>Agile / Scrum</b></div>
     </div></div>
   </div>
 </div></section>
@@ -889,6 +934,7 @@ if(!calm&&matchMedia('(hover:hover)').matches){
   function draw(now){
     if(run&&!calm&&now-last<33){requestAnimationFrame(draw);return}   // cap ~30fps
     last=now;cx.clearRect(0,0,w,h);
+    if(document.documentElement.dataset.theme==='light')return;   // professional default: no code digits in light mode
     for(const c of cols){
       for(let k=0;k<c.len;k++){const y=c.y-k*fs;if(y<-fs||y>h+fs)continue;
         const a=Math.pow(1-k/c.len,1.3),g=G[((c.s*31+(y/fs|0)*17+(now/(k?900:120)|0)*(k?(c.s%3===0?1:0):1))%G.length+G.length)%G.length];
@@ -898,12 +944,17 @@ if(!calm&&matchMedia('(hover:hover)').matches){
     if(run&&!calm)requestAnimationFrame(draw)}
   document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run&&!calm){last=0;requestAnimationFrame(draw)}});   // stop work in hidden tabs
   addEventListener('resize',()=>{build();if(calm)draw(0)});
-  new MutationObserver(()=>{tint();if(calm)draw(0)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  new MutationObserver(()=>{tint();if(calm)draw(0);else if(document.documentElement.dataset.theme!=='light')requestAnimationFrame(draw)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   tint();build();requestAnimationFrame(draw);
 })();
 
 // motion tip: shown once to visitors on the static page
 (function(){const t=$("#mtip");let gone=false;try{gone=sessionStorage.tipx==="1"}catch(e){}if(calm&&!gone)t.hidden=false;$("#mon").onclick=()=>{try{localStorage.motion="on"}catch(e){}location.reload()};$("#mx").onclick=()=>{t.hidden=true;try{sessionStorage.tipx="1"}catch(e){}}})();
+
+// Claude certifications tab: one click to open, links to the verify pages
+(function(){const b=$("#cctoggle"),p=$("#ccpanel");if(!b)return;const set=o=>{p.hidden=!o;b.setAttribute("aria-expanded",o);$("#cclabel").textContent=o?"Hide":"View"};
+b.onclick=()=>set(p.hidden);const go=$("#aigo");if(go)go.addEventListener("click",()=>set(true));
+if(location.hash==="#claude")set(true)})();
 
 // mobile menu
 (function(){const n=$("nav"),b=$("#menu");const ic=b.querySelector("i"),tx=b.querySelector("span"),hint=$("#mhint");const hideHint=()=>{hint.hidden=true;try{sessionStorage.mh="1"}catch(e){}};const set=o=>{if(o)hideHint();ic.textContent=o?"✕":"☰";tx.textContent=o?"Close":"Menu";n.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Close menu":"Open menu")};b.onclick=()=>set(!n.classList.contains("open"));$$("#navlinks a").forEach(a=>a.addEventListener("click",()=>set(false)));addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});let seen=false;try{seen=sessionStorage.mh==="1"}catch(e){}

@@ -49,7 +49,10 @@ It is one hand-written `index.html` with no framework, no bundler and no build s
 <img src="docs/mobile.jpg" alt="Mobile layout" width="260">
 
 ## Features
-- **Live Matrix-style code rain** on a canvas, over a WebGL shader wallpaper whose four scenes morph into each other (flowing contours, aurora ribbons, a data-grid terrain and a dot-matrix radar). A cursor glow and a particle network sit on top.
+- **Claude Certifications tab** right under the hero: six verified Claude Academy completion badges (Claude 101, Claude Code 101, Claude Platform 101, Building with the Claude API, Introduction to Model Context Protocol, AI Fluency), each linking to its verification page.
+- **Resume button** in the hero that opens a PDF copy of my resume in a new tab (phone number removed).
+- **AI & Claude skills card** plus skills grouped into BI, languages, ML libraries and frameworks, cloud and notebooks, and business analysis.
+- **Live Matrix-style code rain in dark mode** (the default light theme has none, for a cleaner professional look), drawn on a canvas, over a WebGL shader wallpaper whose four scenes morph into each other (flowing contours, aurora ribbons, a data-grid terrain and a dot-matrix radar). A cursor glow and a particle network sit on top.
 - **Calm by default.** New visitors get the static page and a banner that offers "Motion on". The choice is remembered.
 - **Interactive World Cup 2026 dashboard** built with plain SVG and JavaScript: group explorer, scatter plot with tooltip and team search, animated Golden Boot bars, count-up KPIs, and a "Show the SQL behind this view" panel.
 - **Skills as logo tiles**, grouped by purpose, with a lift and brand-colour glow on hover.
@@ -104,6 +107,7 @@ python -m http.server 8000     # then visit http://localhost:8000
 ```
 .
 ├── index.html        # the whole site: markup, styles and scripts
+├── resume.pdf        # resume (phone number removed)
 ├── logo.svg          # logo and favicon
 ├── photo.jpg         # profile photo
 ├── logos/            # skill and tool logos (SVG)
